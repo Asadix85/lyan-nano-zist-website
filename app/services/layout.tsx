@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'تماس با ما',
-    description: 'راه‌های ارتباط با تیم پشتیبانی و مشاوره لیان نانو زیست.',
+    title: 'خدمات',
+    description: 'خدمات تخصصی لیان نانو زیست در حوزه کیت‌های تشخیصی باکتریوفاژ، ایمنی غذایی و سلامت دام.',
 };
 
-export default function ContactLayout({
-                                          children,
-                                      }: {
+export default function ServicesLayout({
+                                           children,
+                                       }: {
     children: React.ReactNode;
 }) {
     return <>{children}</>;

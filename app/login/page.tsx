@@ -26,66 +26,79 @@ export default function LoginPage() {
             setError('ایمیل یا رمز عبور اشتباه است.');
             setIsLoading(false);
         } else {
-            // هدایت به پنل ادمین
             router.push('/admin');
         }
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-brand-cream px-6">
-            <div className="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-brand-cream w-full max-w-md">
-                <div className="text-center mb-8">
-                    <div className="w-16 h-16 bg-brand-dark rounded-2xl flex items-center justify-center mx-auto mb-4">
-                        <span className="text-brand-gold font-black text-2xl">L</span>
-                    </div>
-                    <h1 className="text-2xl font-black text-brand-dark">ورود به پنل مدیریت</h1>
-                    <p className="text-gray-500 text-sm mt-2">لیان نانو زیست</p>
-                </div>
+        <div className="min-h-screen flex items-center justify-center bg-scientific px-6 py-16">
+            <div className="w-full max-w-md">
+                {/* Card */}
+                <div className="bg-white rounded-3xl shadow-xl border border-brand-dark/5 overflow-hidden">
+                    {/* Top accent */}
+                    <div className="h-1.5 bg-gradient-to-l from-brand-cyan to-brand-gold" />
 
-                {error && (
-                    <div className="bg-red-50 text-red-600 p-3 rounded-xl mb-6 text-sm font-bold text-center border border-red-100">
-                        {error}
-                    </div>
-                )}
+                    <div className="p-8 md:p-10">
+                        {/* Logo area */}
+                        <div className="text-center mb-8">
+                            <div className="w-16 h-16 bg-brand-dark rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+                                <span className="text-brand-gold font-black text-2xl">ل</span>
+                            </div>
+                            <h1 className="text-2xl font-black text-brand-dark">ورود به پنل مدیریت</h1>
+                            <p className="text-brand-muted text-sm mt-2 font-medium">لیان نانو زیست</p>
+                        </div>
 
-                <form onSubmit={handleLogin} className="space-y-5">
-                    <div>
-                        <label className="block text-sm font-bold text-brand-dark mb-2">ایمیل</label>
-                        <input
-                            required
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-brand-cream bg-brand-cream/30 focus:ring-2 focus:ring-brand-cyan outline-none transition font-medium text-left"
-                            dir="ltr"
-                            placeholder="admin@lyannanozist.com"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-bold text-brand-dark mb-2">رمز عبور</label>
-                        <input
-                            required
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-brand-cream bg-brand-cream/30 focus:ring-2 focus:ring-brand-cyan outline-none transition font-medium text-left"
-                            dir="ltr"
-                            placeholder="••••••••"
-                        />
-                    </div>
-                    <button
-                        disabled={isLoading}
-                        type="submit"
-                        className="w-full bg-brand-cyan text-white font-bold py-4 rounded-xl hover:bg-brand-dark transition duration-300 shadow-lg shadow-brand-cyan/20 disabled:opacity-50"
-                    >
-                        {isLoading ? 'در حال ورود...' : 'ورود به پنل'}
-                    </button>
-                </form>
+                        {error && (
+                            <div className="bg-red-50 text-red-600 p-3.5 rounded-xl mb-6 text-sm font-bold text-center border border-red-100">
+                                {error}
+                            </div>
+                        )}
 
-                <div className="text-center mt-6">
-                    <Link href="/" className="text-sm text-gray-500 hover:text-brand-cyan transition font-medium">
-                        بازگشت به سایت
-                    </Link>
+                        <form onSubmit={handleLogin} className="space-y-5">
+                            <div>
+                                <label className="block text-sm font-bold text-brand-dark mb-2">ایمیل</label>
+                                <input
+                                    required
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="w-full px-4 py-3.5 rounded-xl border border-brand-dark/10 bg-brand-soft/50 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none transition font-medium text-left"
+                                    dir="ltr"
+                                    placeholder="admin@lyannanozist.com"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-bold text-brand-dark mb-2">رمز عبور</label>
+                                <input
+                                    required
+                                    type="password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    className="w-full px-4 py-3.5 rounded-xl border border-brand-dark/10 bg-brand-soft/50 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none transition font-medium text-left"
+                                    dir="ltr"
+                                    placeholder="••••••••"
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={isLoading}
+                                className="w-full bg-brand-cyan text-white py-4 rounded-2xl font-bold hover:bg-brand-dark transition-all duration-300 shadow-lg shadow-brand-cyan/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                            >
+                                {isLoading ? 'در حال ورود...' : 'ورود'}
+                            </button>
+                        </form>
+
+                        <div className="mt-8 text-center">
+                            <Link
+                                href="/"
+                                className="text-sm font-medium text-brand-muted hover:text-brand-cyan transition"
+                            >
+                                ← بازگشت به سایت
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

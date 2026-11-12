@@ -1,97 +1,119 @@
-import Link from 'next/link';
-import type { Metadata } from 'next';
+'use client';
 
-export const metadata: Metadata = {
-    title: 'محصولات',
-    description: 'کیت‌های تشخیصی پیشرفته لیان نانو زیست برای صنایع غذایی و دامداری.',
-};
+import Link from 'next/link';
+import { useI18n } from '../components/I18nProvider';
+import { getDictionary } from '@/lib/i18n/dictionaries';
+
 export default function ProductsPage() {
-    const products = [
-        {
-            id: 1,
-            title: 'کیت تشخیص سالمونلا',
-            category: 'صنایع غذایی',
-            description: 'تشخیص سریع و دقیق باکتری سالمونلا در محصولات غذایی با استفاده از فناوری باکتریوفاژ.',
-            features: ['نتیجه در کمتر از ۲ ساعت', 'دقت بالای ۹۹٪', 'بدون نیاز به تجهیزات پیچیده'],
-            icon: '🧪'
-        },
-        {
-            id: 2,
-            title: 'کیت تشخیص E. coli',
-            category: 'صنایع غذایی',
-            description: 'شناسایی آلودگی‌های اشریشیا کلی (E. coli) در نمونه‌های غذایی و آب.',
-            features: ['قابلیت استفاده در میدان', 'کیت آماده به استفاده', 'حساسیت بالا'],
-            icon: '🔬'
-        },
-        {
-            id: 3,
-            title: 'کیت تشخیص ورم پستان دام',
-            category: 'دامداری',
-            description: 'تشخیص زودهنگام عفونت ورم پستان در دام‌های شیری برای جلوگیری از کاهش تولید شیر.',
-            features: ['تشخیص در مراحل اولیه', 'کاهش مصرف آنتی‌بیوتیک', 'افزایش بهره‌وری دامداری'],
-            icon: '🐄'
-        },
-        {
-            id: 4,
-            title: 'کیت تشخیص بروسلوز',
-            category: 'دامداری',
-            description: 'شناسایی بیماری بروسلوز (تب مالت) در دام‌ها با دقت بالا و سرعت بالا.',
-            features: ['ایمنی بالا برای کاربر', 'نتیجه سریع', 'قابل استفاده در دامپزشکی'],
-            icon: '🩺'
-        },
-    ];
+    const { t, locale } = useI18n();
+    // fallback اگر دیکشنری ناقص بود
+    const p = t.products ?? getDictionary(locale).products ?? getDictionary('fa').products;
+
+    if (!p) {
+        return (
+            <div className="min-h-[50vh] flex items-center justify-center text-brand-muted font-medium">
+                Loading…
+            </div>
+        );
+    }
 
     return (
-        <div className="bg-brand-cream min-h-screen">
-
-            {/* هدر صفحه */}
-            <section className="bg-brand-dark text-brand-cream py-20 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-brand-cyan opacity-10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+        <div className="flex flex-col overflow-hidden">
+            <section className="relative bg-brand-dark bg-dark-scientific text-white py-20 lg:py-28">
                 <div className="container mx-auto px-6 relative z-10 text-center">
-                    <h1 className="text-4xl md:text-5xl font-black mb-4">محصولات لیان نانو زیست</h1>
-                    <div className="w-24 h-2 bg-brand-gold mx-auto rounded-full mb-6"></div>
-                    <p className="text-brand-cream/80 max-w-2xl mx-auto text-lg font-medium leading-relaxed">
-                        کیت‌های تشخیصی پیشرفته بر پایه باکتریوفاژ، طراحی شده برای ایمنی صنایع غذایی و سلامت دام.
-                    </p>
+          <span className="inline-block text-brand-gold font-bold text-sm tracking-widest uppercase mb-4">
+            {p.eyebrow}
+          </span>
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6">
+                        <span className="text-brand-cyan">{p.title}</span>
+                    </h1>
+                    <p className="text-white/70 max-w-2xl mx-auto text-lg font-medium leading-relaxed">{p.intro}</p>
                 </div>
             </section>
 
-            {/* لیست محصولات */}
-            <section className="container mx-auto px-6 py-20">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    {products.map((product) => (
-                        <div key={product.id} className="bg-white rounded-3xl p-8 shadow-sm border border-brand-cream hover:shadow-xl hover:border-brand-cyan transition duration-300 group flex flex-col">
-                            <div className="flex justify-between items-start mb-6">
-                                <div className="text-5xl bg-brand-cream/50 w-20 h-20 flex items-center justify-center rounded-2xl group-hover:bg-brand-cyan group-hover:text-white transition duration-300">
-                                    {product.icon}
-                                </div>
-                                <span className="bg-brand-gold/20 text-brand-dark px-3 py-1 rounded-full text-xs font-bold border border-brand-gold/50">
-                  {product.category}
-                </span>
+            <section className="bg-brand-cream border-b border-brand-dark/5 py-10">
+                <div className="container mx-auto px-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+                        {[
+                            { value: p.stat1, label: p.stat1Label },
+                            { value: p.stat2, label: p.stat2Label },
+                            { value: p.stat3, label: p.stat3Label },
+                        ].map((s, i) => (
+                            <div key={i}>
+                                <div className="text-3xl font-black text-brand-dark">{s.value}</div>
+                                <div className="text-sm text-brand-muted font-medium mt-1">{s.label}</div>
                             </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
-                            <h2 className="text-2xl font-black text-brand-dark mb-3">{product.title}</h2>
-                            <p className="text-brand-dark/70 font-medium leading-relaxed mb-6 flex-grow">
-                                {product.description}
-                            </p>
+            <section className="bg-white py-20">
+                <div className="container mx-auto px-6 max-w-5xl">
+                    <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+                        <div className="space-y-5">
+                            <span className="text-brand-cyan font-bold text-sm tracking-widest uppercase">{p.whatEyebrow}</span>
+                            <h2 className="text-3xl font-black text-brand-dark">{p.whatTitle}</h2>
+                            <p className="text-brand-muted font-medium leading-relaxed">{p.whatP1}</p>
+                            <p className="text-brand-muted font-medium leading-relaxed">{p.whatP2}</p>
+                            <a
+                                href="/#consultation"
+                                className="inline-flex items-center gap-2 bg-brand-cyan text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-brand-dark transition"
+                            >
+                                {p.pilotBtn}
+                            </a>
+                        </div>
 
-                            <div className="bg-brand-cream/30 p-4 rounded-xl mb-6">
-                                <h3 className="text-sm font-bold text-brand-dark mb-3">ویژگی‌های کلیدی:</h3>
-                                <ul className="space-y-2">
-                                    {product.features.map((feature, idx) => (
-                                        <li key={idx} className="flex items-center gap-2 text-sm text-brand-dark/80 font-medium">
-                                            <span className="text-brand-cyan font-bold">✓</span>
-                                            {feature}
-                                        </li>
-                                    ))}
+                        <div className="bg-brand-soft rounded-3xl p-8 border border-brand-cyan/15 space-y-4">
+                            {[p.feature1, p.feature2, p.feature3, p.feature4, p.feature5].map((item, i) => (
+                                <div key={i} className="flex items-center gap-3">
+                  <span className="w-6 h-6 rounded-full bg-brand-cyan/15 text-brand-cyan flex items-center justify-center shrink-0">
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                                    <span className="font-bold text-brand-dark text-sm">{item}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="rounded-3xl overflow-hidden border border-brand-dark/10 shadow-md">
+                        <div className="bg-brand-dark text-white px-6 py-4 font-bold text-center">{p.compareTitle}</div>
+                        <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-brand-dark/10">
+                            <div className="p-6 bg-brand-soft/50">
+                                <div className="text-brand-cyan font-black mb-3">{p.phageCol}</div>
+                                <ul className="space-y-2 text-sm font-medium text-brand-dark">
+                                    <li>• {p.p1}</li>
+                                    <li>• {p.p2}</li>
+                                    <li>• {p.p3}</li>
+                                    <li>• {p.p4}</li>
                                 </ul>
                             </div>
-
-                            <Link href="/contact" className="block text-center w-full bg-brand-dark text-brand-cream font-bold py-3 rounded-xl hover:bg-brand-cyan transition duration-300">
-                                درخواست مشاوره و خرید
-                            </Link>
+                            <div className="p-6 bg-white">
+                                <div className="text-brand-muted font-black mb-3">{p.antiCol}</div>
+                                <ul className="space-y-2 text-sm font-medium text-brand-muted">
+                                    <li>• {p.a1}</li>
+                                    <li>• {p.a2}</li>
+                                    <li>• {p.a3}</li>
+                                    <li>• {p.a4}</li>
+                                </ul>
+                            </div>
                         </div>
-                    ))}
+                    </div>
+                </div>
+            </section>
+
+            <section className="bg-brand-dark py-16">
+                <div className="container mx-auto px-6 text-center">
+                    <h2 className="text-2xl md:text-3xl font-black text-white mb-4">{p.ctaTitle}</h2>
+                    <p className="text-white/60 mb-8 max-w-lg mx-auto font-medium">{p.ctaDesc}</p>
+                    <a
+                        href="/#consultation"
+                        className="inline-flex bg-brand-gold text-brand-dark px-8 py-4 rounded-2xl font-black hover:bg-white transition shadow-lg"
+                    >
+                        {p.ctaBtn}
+                    </a>
                 </div>
             </section>
         </div>

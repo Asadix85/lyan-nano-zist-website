@@ -2,15 +2,20 @@
 
 import React, { useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import Link from 'next/link';
+import { useI18n } from '../components/I18nProvider';
+import { canSubmitForm, isValidEmail, sanitizeText } from '@/lib/security';
 
 export default function ContactPage() {
+    const { t } = useI18n();
+    const c = t.contact;
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
         subject: '',
-        message: ''
+        message: '',
     });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -19,22 +24,38 @@ export default function ContactPage() {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        if (!canSubmitForm(12000)) {
+            alert(c.error);
+            return;
+        }
+
+        const name = sanitizeText(formData.name, 120);
+        const email = sanitizeText(formData.email, 254);
+        const subject = sanitizeText(formData.subject, 200);
+        const message = sanitizeText(formData.message, 3000);
+
+        if (!isValidEmail(email) || name.length < 2) {
+            alert(c.error);
+            return;
+        }
+
         setIsLoading(true);
 
-        const { error } = await supabase
-            .from('messages')
-            .insert([{
-                name: formData.name,
-                email: formData.email,
-                subject: formData.subject,
-                message: formData.message,
-                status: 'unread'
-            }]);
+        const { error } = await supabase.from('messages').insert([
+            {
+                name,
+                email,
+                subject,
+                message,
+                status: 'unread',
+            },
+        ]);
 
         setIsLoading(false);
 
         if (error) {
-            alert('خطا در ارسال پیام. لطفاً دوباره تلاش کنید.');
+            alert(c.error);
             console.error(error);
         } else {
             setIsSubmitted(true);
@@ -44,132 +65,118 @@ export default function ContactPage() {
     };
 
     return (
-        <div className="container mx-auto px-6 py-16 bg-brand-cream min-h-screen">
-            <div className="max-w-5xl mx-auto">
-
-                {/* هدر صفحه */}
-                <div className="text-center mb-16 animate-fade-in-up">
-                    <h1 className="text-4xl md:text-5xl font-black text-brand-dark mb-4">تماس با ما</h1>
-                    <div className="w-24 h-2 bg-brand-cyan mx-auto rounded-full mb-6"></div>
-                    <p className="text-brand-dark/80 font-medium max-w-2xl mx-auto text-lg leading-relaxed">
-                        تیم پشتیبانی و مشاوره لیان نانو زیست آماده پاسخگویی به سوالات و نیازهای شماست.
-                    </p>
+        <div className="flex flex-col overflow-hidden">
+            <section className="relative bg-brand-dark bg-dark-scientific text-white py-20 lg:py-24">
+                <div className="container mx-auto px-6 relative z-10 text-center">
+          <span className="inline-block text-brand-gold font-bold text-sm tracking-widest uppercase mb-4">
+            {c.eyebrow}
+          </span>
+                    <h1 className="text-4xl md:text-5xl font-black mb-5">{c.title}</h1>
+                    <p className="text-white/70 max-w-2xl mx-auto text-lg font-medium leading-relaxed">{c.intro}</p>
                 </div>
+            </section>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-
-                    {/* فرم تماس */}
-                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-brand-cream animate-fade-in-up animation-delay-200">
-                        <h2 className="text-2xl font-black text-brand-dark mb-6">ارسال پیام</h2>
-
-                        {isSubmitted && (
-                            <div className="bg-green-50 text-green-700 p-4 rounded-xl mb-6 font-bold text-sm border border-green-200 flex items-center gap-2">
-                                <span>✅</span>
-                                پیام شما با موفقیت ارسال شد.
-                            </div>
-                        )}
-
-                        <form onSubmit={handleSubmit} className="space-y-5">
-                            <div>
-                                <label className="block text-sm font-bold text-brand-dark mb-2">نام و نام خانوادگی</label>
-                                <input required name="name" value={formData.name} onChange={handleChange} type="text" className="w-full px-4 py-3 rounded-xl border border-brand-cream bg-brand-cream/30 focus:ring-2 focus:ring-brand-cyan outline-none transition font-medium" placeholder="نام خود را وارد کنید" />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-bold text-brand-dark mb-2">ایمیل</label>
-                                <input required name="email" value={formData.email} onChange={handleChange} type="email" className="w-full px-4 py-3 rounded-xl border border-brand-cream bg-brand-cream/30 focus:ring-2 focus:ring-brand-cyan outline-none transition font-medium text-left" dir="ltr" placeholder="example@email.com" />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-bold text-brand-dark mb-2">موضوع</label>
-                                <input required name="subject" value={formData.subject} onChange={handleChange} type="text" className="w-full px-4 py-3 rounded-xl border border-brand-cream bg-brand-cream/30 focus:ring-2 focus:ring-brand-cyan outline-none transition font-medium" placeholder="موضوع پیام" />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-bold text-brand-dark mb-2">متن پیام</label>
-                                <textarea required name="message" value={formData.message} onChange={handleChange} rows={4} className="w-full px-4 py-3 rounded-xl border border-brand-cream bg-brand-cream/30 focus:ring-2 focus:ring-brand-cyan outline-none transition resize-none font-medium" placeholder="پیام خود را اینجا بنویسید..."></textarea>
-                            </div>
-                            <button disabled={isLoading} type="submit" className="w-full bg-brand-cyan text-white font-bold py-4 rounded-xl hover:bg-brand-dark transition duration-300 shadow-lg shadow-brand-cyan/20 disabled:opacity-50">
-                                {isLoading ? 'در حال ارسال...' : 'ارسال پیام'}
-                            </button>
-                        </form>
-                    </div>
-
-                    {/* بخش اطلاعات تماس */}
-                    <div className="space-y-6 animate-fade-in-up animation-delay-400">
-
-                        {/* کارت اطلاعات تماس */}
-                        <div className="bg-brand-dark text-brand-cream p-8 rounded-3xl shadow-xl relative overflow-hidden">
-                            <div className="absolute top-0 right-0 w-40 h-40 bg-brand-cyan opacity-20 rounded-full -mr-10 -mt-10 blur-2xl"></div>
-                            <h2 className="text-2xl font-black text-brand-gold mb-6 relative z-10">اطلاعات تماس</h2>
-
-                            <ul className="space-y-6 relative z-10">
-                                <li className="flex items-start gap-4">
-                                    <span className="text-2xl mt-1 bg-brand-cream/10 p-2 rounded-lg">📍</span>
-                                    <div>
-                                        <h4 className="font-bold text-brand-cream">آدرس دفتر مرکزی</h4>
-                                        <p className="text-brand-cream/70 text-sm mt-1 font-medium leading-relaxed">
-                                            اصفهان، اصفهان، مرکز رشد و فناوری
-                                        </p>
+            <section className="bg-white py-16 lg:py-24">
+                <div className="container mx-auto px-6">
+                    <div className="grid lg:grid-cols-5 gap-10 lg:gap-14 max-w-6xl mx-auto">
+                        <div className="lg:col-span-3">
+                            <div className="bg-brand-soft/40 rounded-3xl border border-brand-cyan/10 p-8 lg:p-10">
+                                {isSubmitted ? (
+                                    <div className="text-center py-10">
+                                        <div className="text-4xl mb-4">✓</div>
+                                        <p className="text-brand-dark font-bold text-lg">{c.success}</p>
                                     </div>
-                                </li>
-                                <li className="flex items-start gap-4">
-                                    <span className="text-2xl mt-1 bg-brand-cream/10 p-2 rounded-lg">📞</span>
-                                    <div>
-                                        <h4 className="font-bold text-brand-cream">شماره تماس</h4>
-                                        <p className="text-brand-cream/70 text-sm mt-1 text-left font-medium tracking-wider" dir="ltr">
-                                            +98 31 1234 5678
-                                        </p>
-                                    </div>
-                                </li>
-                                <li className="flex items-start gap-4">
-                                    <span className="text-2xl mt-1 bg-brand-cream/10 p-2 rounded-lg">✉️</span>
-                                    <div>
-                                        <h4 className="font-bold text-brand-cream">ایمیل</h4>
-                                        <p className="text-brand-cream/70 text-sm mt-1 text-left font-medium" dir="ltr">
-                                            info@lyannanozist.com
-                                        </p>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-
-                        {/* کارت ساعات کاری */}
-                        <div className="bg-white p-8 rounded-3xl shadow-sm border border-brand-cream">
-                            <h3 className="text-xl font-black text-brand-dark mb-4">ساعات کاری</h3>
-                            <div className="space-y-3">
-                                <p className="text-brand-dark/70 flex justify-between font-medium border-b border-gray-100 pb-2">
-                                    <span>شنبه تا چهارشنبه:</span>
-                                    <span className="font-bold text-brand-cyan" dir="ltr">09:00 - 17:00</span>
-                                </p>
-                                <p className="text-brand-dark/70 flex justify-between font-medium">
-                                    <span>پنجشنبه:</span>
-                                    <span className="font-bold text-brand-cyan" dir="ltr">09:00 - 13:00</span>
-                                </p>
+                                ) : (
+                                    <form onSubmit={handleSubmit} className="space-y-5">
+                                        <div className="grid sm:grid-cols-2 gap-4">
+                                            <div>
+                                                <label className="block text-xs font-bold text-brand-dark mb-1.5">{c.name}</label>
+                                                <input
+                                                    required
+                                                    name="name"
+                                                    value={formData.name}
+                                                    onChange={handleChange}
+                                                    className="w-full px-4 py-3 rounded-xl border border-brand-dark/10 bg-white focus:ring-2 focus:ring-brand-cyan outline-none text-sm font-medium"
+                                                />
+                                            </div>
+                                            <div>
+                                                <label className="block text-xs font-bold text-brand-dark mb-1.5">{c.email}</label>
+                                                <input
+                                                    required
+                                                    type="email"
+                                                    name="email"
+                                                    value={formData.email}
+                                                    onChange={handleChange}
+                                                    dir="ltr"
+                                                    className="w-full px-4 py-3 rounded-xl border border-brand-dark/10 bg-white focus:ring-2 focus:ring-brand-cyan outline-none text-sm font-medium text-left"
+                                                />
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-bold text-brand-dark mb-1.5">{c.subject}</label>
+                                            <input
+                                                required
+                                                name="subject"
+                                                value={formData.subject}
+                                                onChange={handleChange}
+                                                className="w-full px-4 py-3 rounded-xl border border-brand-dark/10 bg-white focus:ring-2 focus:ring-brand-cyan outline-none text-sm font-medium"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-bold text-brand-dark mb-1.5">{c.message}</label>
+                                            <textarea
+                                                required
+                                                name="message"
+                                                value={formData.message}
+                                                onChange={handleChange}
+                                                rows={5}
+                                                className="w-full px-4 py-3 rounded-xl border border-brand-dark/10 bg-white focus:ring-2 focus:ring-brand-cyan outline-none text-sm font-medium resize-none"
+                                            />
+                                        </div>
+                                        <button
+                                            type="submit"
+                                            disabled={isLoading}
+                                            className="w-full bg-brand-cyan text-white py-3.5 rounded-xl font-black text-sm hover:bg-brand-dark transition disabled:opacity-60"
+                                        >
+                                            {isLoading ? c.sending : c.send}
+                                        </button>
+                                    </form>
+                                )}
                             </div>
                         </div>
 
+                        <div className="lg:col-span-2 space-y-5">
+                            <div className="bg-white rounded-3xl border border-brand-dark/5 p-6 shadow-sm">
+                                <h3 className="text-lg font-black text-brand-dark mb-4">{c.infoTitle}</h3>
+                                <ul className="space-y-4 text-sm font-medium text-brand-muted">
+                                    <li>
+                                        <div className="text-xs text-brand-cyan font-bold mb-0.5">{c.addressLabel}</div>
+                                        {c.address}
+                                    </li>
+                                    <li>
+                                        <div className="text-xs text-brand-cyan font-bold mb-0.5">{c.phoneLabel}</div>
+                                        <span dir="ltr">+98 31 1234 5678</span>
+                                    </li>
+                                    <li>
+                                        <div className="text-xs text-brand-cyan font-bold mb-0.5">{c.emailLabel}</div>
+                                        <span dir="ltr">info@lyannanozist.com</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div className="bg-brand-dark rounded-3xl p-6 text-white">
+                                <h3 className="text-lg font-bold text-brand-gold mb-3">{t.nav.consult}</h3>
+                                <Link
+                                    href="/#consultation"
+                                    className="inline-flex items-center gap-2 text-brand-cyan font-bold text-sm hover:text-brand-gold transition"
+                                >
+                                    {t.nav.consult}
+                                </Link>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-                {/* بخش نقشه */}
-                <div className="mt-20 animate-fade-in-up">
-                    <div className="text-center mb-8">
-                        <h2 className="text-2xl font-black text-brand-dark">موقعیت مکانی ما</h2>
-                        <p className="text-brand-dark/70 font-medium mt-2">ما را در مرکز رشد و فناوری اصفهان پیدا کنید.</p>
-                    </div>
-                    <div className="w-full h-[400px] rounded-3xl overflow-hidden shadow-lg border-4 border-white">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d107645.64558104983!2d51.59222727875058!3d32.65462748573445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fbc23c897b4ecc3%3A0xc5b0b6c6c3b6b6c6!2sIsfahan%2C%20Isfahan%20Province%2C%20Iran!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
-                            width="100%"
-                            height="100%"
-                            style={{ border: 0 }}
-                            allowFullScreen
-                            loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
-                            title="موقعیت دفتر لیان نانو زیست"
-                        ></iframe>
-                    </div>
-                </div>
-
-            </div>
+            </section>
         </div>
     );
 }

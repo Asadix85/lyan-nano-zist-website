@@ -1,52 +1,125 @@
-import React from 'react';
-import type { Metadata } from 'next';
+'use client';
 
-export const metadata: Metadata = {
-    title: 'خدمات',
-    description: 'خدمات تخصصی لیان نانو زیست در حوزه کیت‌های تشخیصی، ایمنی غذایی و سلامت دام.',
-};
+import Link from 'next/link';
+import { useI18n } from '../components/I18nProvider';
+import { getDictionary } from '@/lib/i18n/dictionaries';
+
 export default function ServicesPage() {
+    const { t, locale } = useI18n();
+    const s = t.services ?? getDictionary(locale).services ?? getDictionary('fa').services;
+    if (!s) {
+        return <div className="min-h-[50vh] flex items-center justify-center text-brand-muted">Loading…</div>;
+    }
+
+    const items = [
+        { title: s.s1Title, desc: s.s1Desc, icon: '🐄' },
+        { title: s.s2Title, desc: s.s2Desc, icon: '🧪' },
+        { title: s.s3Title, desc: s.s3Desc, icon: '🧬' },
+        { title: s.s4Title, desc: s.s4Desc, icon: '📘' },
+    ];
+
+    const steps = [
+        { n: '01', title: s.step1, desc: s.step1Desc },
+        { n: '02', title: s.step2, desc: s.step2Desc },
+        { n: '03', title: s.step3, desc: s.step3Desc },
+        { n: '04', title: s.step4, desc: s.step4Desc },
+    ];
+
+    const why = [s.why1, s.why2, s.why3];
+
     return (
-        <div className="container mx-auto px-6 py-16 bg-brand-cream min-h-screen">
-            <div className="max-w-4xl mx-auto">
-                <h1 className="text-4xl font-bold text-brand-dark mb-6 text-center">خدمات تخصصی لیان نانو زیست</h1>
-                <div className="w-24 h-2 bg-brand-cyan mx-auto rounded-full mb-12"></div>
+        <div className="flex flex-col overflow-hidden">
+            {/* Hero */}
+            <section className="relative bg-brand-dark bg-dark-scientific text-white py-20 lg:py-28">
+                <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl">
+          <span className="inline-block text-brand-gold font-bold text-sm tracking-widest uppercase mb-4">
+            {s.eyebrow}
+          </span>
+                    <h1 className="text-4xl md:text-5xl font-black mb-6">{s.title}</h1>
+                    <p className="text-white/70 text-lg font-medium leading-relaxed">{s.intro}</p>
+                </div>
+            </section>
 
-                <div className="space-y-8">
-                    {/* خدمت ۱ */}
-                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-brand-cream flex flex-col md:flex-row gap-6 items-start hover:border-brand-cyan transition">
-                        <div className="text-4xl bg-brand-cream p-4 rounded-2xl">🧬</div>
-                        <div>
-                            <h2 className="text-2xl font-bold text-brand-dark mb-3">کیت‌های تشخیصی باکتریوفاژ</h2>
-                            <p className="text-brand-dark/70 leading-relaxed font-medium">
-                                طراحی و توسعه کیت‌های نوین تشخیصی بر پایه باکتریوفاژها. این کیت‌ها با دقت و سرعت بالا، امکان شناسایی سریع آلودگی‌های میکروبی را فراهم می‌کنند.
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* خدمت ۲ */}
-                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-brand-cream flex flex-col md:flex-row gap-6 items-start hover:border-brand-cyan transition">
-                        <div className="text-4xl bg-brand-cream p-4 rounded-2xl">🥗</div>
-                        <div>
-                            <h2 className="text-2xl font-bold text-brand-dark mb-3">ایمنی صنایع غذایی و دارویی</h2>
-                            <p className="text-brand-dark/70 leading-relaxed font-medium">
-                                ارائه راهکارهای نوآورانه برای حفظ ایمنی و کیفیت محصولات در صنایع غذایی و دارویی، با استفاده از فناوری‌های زیست‌فناوری و نانوتکنولوژی.
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* خدمت ۳ */}
-                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-brand-cream flex flex-col md:flex-row gap-6 items-start hover:border-brand-cyan transition">
-                        <div className="text-4xl bg-brand-cream p-4 rounded-2xl">🐄</div>
-                        <div>
-                            <h2 className="text-2xl font-bold text-brand-dark mb-3">سلامت دام و دامداری</h2>
-                            <p className="text-brand-dark/70 leading-relaxed font-medium">
-                                تشخیص دقیق بیماری‌ها و آلودگی‌ها در دامداری‌ها با استفاده از کیت‌های تشخیصی پیشرفته، برای ارتقای سلامت دام و افزایش بهره‌وری صنعت دامداری.
-                            </p>
-                        </div>
+            {/* Service cards */}
+            <section className="bg-white py-20">
+                <div className="container mx-auto px-6">
+                    <div className="grid sm:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                        {items.map((item, i) => (
+                            <div
+                                key={i}
+                                className="bg-brand-cream/60 border border-brand-dark/5 rounded-3xl p-8 card-lift hover:border-brand-cyan/30 transition"
+                            >
+                                <div className="text-3xl mb-4">{item.icon}</div>
+                                <h3 className="text-xl font-black text-brand-dark mb-2">{item.title}</h3>
+                                <p className="text-sm text-brand-muted font-medium leading-relaxed">{item.desc}</p>
+                            </div>
+                        ))}
                     </div>
                 </div>
-            </div>
+            </section>
+
+            {/* Process */}
+            <section className="bg-brand-cream py-20">
+                <div className="container mx-auto px-6">
+                    <div className="text-center mb-12">
+            <span className="text-brand-cyan font-bold text-xs tracking-[0.2em] uppercase mb-2 block">
+              {s.howEyebrow}
+            </span>
+                        <h2 className="text-3xl md:text-4xl font-black text-brand-dark">{s.howTitle}</h2>
+                    </div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
+                        {steps.map((step, i) => (
+                            <div
+                                key={i}
+                                className="bg-white rounded-3xl p-6 border border-brand-dark/5 text-center card-lift"
+                            >
+                                <div className="text-brand-gold font-black text-2xl mb-2">{step.n}</div>
+                                <h3 className="font-black text-brand-dark mb-2">{step.title}</h3>
+                                <p className="text-xs text-brand-muted font-medium leading-relaxed">{step.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Why us */}
+            <section className="bg-white py-16">
+                <div className="container mx-auto px-6 max-w-4xl">
+                    <div className="text-center mb-10">
+            <span className="text-brand-cyan font-bold text-xs tracking-[0.2em] uppercase mb-2 block">
+              {s.whyEyebrow}
+            </span>
+                        <h2 className="text-3xl font-black text-brand-dark">{s.whyTitle}</h2>
+                    </div>
+                    <div className="grid sm:grid-cols-3 gap-5">
+                        {why.map((item, i) => (
+                            <div
+                                key={i}
+                                className="bg-brand-soft/60 rounded-2xl p-6 text-center border border-brand-cyan/10"
+                            >
+                                <div className="w-8 h-8 mx-auto mb-3 rounded-full bg-brand-cyan/15 text-brand-cyan flex items-center justify-center font-black text-sm">
+                                    {i + 1}
+                                </div>
+                                <p className="text-sm font-bold text-brand-dark leading-relaxed">{item}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* CTA */}
+            <section className="bg-brand-dark py-16">
+                <div className="container mx-auto px-6 text-center">
+                    <h2 className="text-2xl md:text-3xl font-black text-white mb-4">{s.ctaTitle}</h2>
+                    <p className="text-white/60 mb-8 max-w-lg mx-auto font-medium">{s.ctaDesc}</p>
+                    <Link
+                        href="/#consultation"
+                        className="inline-flex bg-brand-gold text-brand-dark px-8 py-4 rounded-2xl font-black hover:bg-white transition shadow-lg"
+                    >
+                        {s.ctaBtn}
+                    </Link>
+                </div>
+            </section>
         </div>
     );
 }
