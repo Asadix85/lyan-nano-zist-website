@@ -66,17 +66,25 @@ export default function AboutPage() {
                         <h2 className="text-3xl md:text-4xl font-black text-brand-dark">{a.valuesTitle}</h2>
                     </div>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        {values.map((v, i) => (
-                            <div key={i} className="bg-white rounded-3xl p-6 border border-brand-dark/5 card-lift">
-                                <h3 className="font-black text-brand-dark mb-2">{v.title}</h3>
-                                <p className="text-sm text-brand-muted font-medium leading-relaxed">{v.description}</p>
-                            </div>
-                        ))}
+                        {values.map((v, i) => {
+                            const styles = [
+                                'bg-gradient-to-br from-[#003333] to-[#009999] text-white',
+                                'bg-gradient-to-br from-[#F7E8CB] to-white text-brand-dark border border-brand-cyan/15',
+                                'bg-gradient-to-br from-[#009999] to-[#003333] text-white',
+                                'bg-gradient-to-br from-white to-[#E8F5F5] text-brand-dark border border-brand-dark/5',
+                            ];
+                            const desc = i % 2 === 0 ? 'text-white/70' : 'text-brand-muted';
+                            return (
+                                <div key={i} className={`rounded-3xl p-6 card-lift relative overflow-hidden ${styles[i % 4]}`}>
+                                    <h3 className="font-black mb-2">{v.title}</h3>
+                                    <p className={`text-sm font-medium leading-relaxed ${desc}`}>{v.description}</p>
+                                </div>
+                            );})}
                     </div>
                 </div>
             </section>
 
-            <section className="bg-brand-dark py-16">
+            <section className="bg-brand-dark bg-dark-scientific py-16">
                 <div className="container mx-auto px-6 text-center">
                     <h2 className="text-2xl md:text-3xl font-black text-white mb-4">{a.ctaTitle}</h2>
                     <p className="text-white/60 mb-8 max-w-lg mx-auto font-medium">{a.ctaDesc}</p>

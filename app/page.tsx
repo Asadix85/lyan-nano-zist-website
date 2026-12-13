@@ -14,7 +14,7 @@ export default function Home() {
       <div className="flex flex-col overflow-hidden">
 
         {/* HERO */}
-        <section className="relative min-h-[92vh] bg-brand-dark text-white overflow-hidden">
+        <section className="relative min-h-[92vh] bg-brand-dark bg-dark-scientific text-white overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full border border-brand-cyan/20" />
             <div className="absolute -top-20 -left-20 w-[360px] h-[360px] rounded-full border border-brand-gold/15 animate-spin-slow" />
@@ -27,7 +27,7 @@ export default function Home() {
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
               <div className="lg:col-span-7 space-y-8 text-center lg:text-start order-2 lg:order-1 animate-fade-in-up">
                 <div className="inline-flex items-center gap-2.5 bg-brand-cyan/20 text-brand-gold px-4 py-2 rounded-full text-sm font-bold border border-brand-gold/25 backdrop-blur-sm">
-                  <Image src="/logo.final-1.png" alt="" width={20} height={20} className="w-5 h-5 object-contain" />
+                  <Image src="/logo.final-1.png" alt="" width={20} height={20} className="w-5 h-5 object-contain logo-on-dark" />
                   {h.badge}
                 </div>
 
@@ -91,7 +91,7 @@ export default function Home() {
                           alt={h.phageName}
                           width={160}
                           height={160}
-                          className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-3 object-contain drop-shadow-lg"
+                          className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-3 object-contain drop-shadow-lg logo-on-dark-gold"
                           priority
                       />
                       <div className="text-brand-gold font-black text-lg tracking-wide">{h.phageName}</div>
@@ -123,25 +123,35 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
-                <div className="md:col-span-7 bg-brand-dark text-white rounded-[2rem] p-8 md:p-10 relative overflow-hidden group">
-                  <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-brand-cyan/20 blur-2xl group-hover:bg-brand-cyan/30 transition" />
+                {/* کارت اصلی — گرادیانت تیره */}
+                <div className="md:col-span-7 rounded-[2rem] p-8 md:p-10 relative overflow-hidden group text-white bg-gradient-to-br from-[#003333] via-[#004d4d] to-[#009999]">
+                  <div className="absolute -bottom-10 -left-10 w-44 h-44 rounded-full bg-brand-gold/15 blur-2xl group-hover:bg-brand-gold/25 transition" />
+                  <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-brand-cyan/20 blur-3xl" />
                   <div className="relative z-10">
-                    <div className="w-12 h-12 rounded-2xl bg-brand-gold/20 text-brand-gold flex items-center justify-center text-2xl mb-6">🥛</div>
+                    <div className="w-12 h-12 rounded-2xl bg-brand-gold/25 text-brand-gold flex items-center justify-center text-2xl mb-6 backdrop-blur-sm">🥛</div>
                     <h3 className="text-2xl font-black mb-3">{h.benefit1Title}</h3>
-                    <p className="text-white/60 font-medium leading-relaxed max-w-md text-sm">{h.benefit1Desc}</p>
+                    <p className="text-white/70 font-medium leading-relaxed max-w-md text-sm">{h.benefit1Desc}</p>
                   </div>
                 </div>
 
                 <div className="md:col-span-5 flex flex-col gap-4 md:gap-5">
-                  <div className="flex-1 bg-white rounded-[2rem] p-7 border border-brand-dark/5 shadow-sm card-lift">
-                    <div className="w-11 h-11 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center text-xl mb-4">📈</div>
-                    <h3 className="text-lg font-black text-brand-dark mb-2">{h.benefit2Title}</h3>
-                    <p className="text-brand-muted text-sm font-medium leading-relaxed">{h.benefit2Desc}</p>
+                  {/* کارت فرعی ۱ — گرادیانت کرم به سفید با لبه فیروزه‌ای */}
+                  <div className="flex-1 rounded-[2rem] p-7 relative overflow-hidden card-lift border border-brand-cyan/15 bg-gradient-to-br from-[#F7E8CB] via-white to-[#E8F5F5] shadow-sm">
+                    <div className="absolute -top-8 -left-8 w-28 h-28 rounded-full bg-brand-cyan/10 blur-2xl" />
+                    <div className="relative z-10">
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-cyan/20 to-brand-dark/10 text-brand-cyan flex items-center justify-center text-xl mb-4">📈</div>
+                      <h3 className="text-lg font-black text-brand-dark mb-2">{h.benefit2Title}</h3>
+                      <p className="text-brand-muted text-sm font-medium leading-relaxed">{h.benefit2Desc}</p>
+                    </div>
                   </div>
-                  <div className="flex-1 bg-brand-cyan text-white rounded-[2rem] p-7 card-lift">
-                    <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-xl mb-4">🎯</div>
-                    <h3 className="text-lg font-black mb-2">{h.benefit3Title}</h3>
-                    <p className="text-white/80 text-sm font-medium leading-relaxed">{h.benefit3Desc}</p>
+                  {/* کارت فرعی ۲ — گرادیانت فیروزه‌ای به تیره */}
+                  <div className="flex-1 rounded-[2rem] p-7 relative overflow-hidden card-lift text-white bg-gradient-to-br from-[#009999] via-[#007a7a] to-[#003333]">
+                    <div className="absolute -bottom-6 -right-6 w-28 h-28 rounded-full bg-brand-gold/20 blur-2xl" />
+                    <div className="relative z-10">
+                      <div className="w-11 h-11 rounded-xl bg-white/15 text-brand-gold flex items-center justify-center text-xl mb-4 backdrop-blur-sm">🎯</div>
+                      <h3 className="text-lg font-black mb-2">{h.benefit3Title}</h3>
+                      <p className="text-white/80 text-sm font-medium leading-relaxed">{h.benefit3Desc}</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -198,7 +208,7 @@ export default function Home() {
         </section>
 
         {/* PROCESS */}
-        <section className="bg-brand-dark py-16 overflow-hidden relative">
+        <section className="bg-brand-dark bg-dark-scientific py-16 overflow-hidden relative">
           <div className="container mx-auto px-6 relative z-10">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
               {[
@@ -256,10 +266,10 @@ export default function Home() {
         </section>
 
         {/* STRIP */}
-        <section className="bg-brand-dark py-12">
+        <section className="bg-brand-dark bg-dark-scientific py-12">
           <div className="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <Image src="/logo.final-1.png" alt="" width={64} height={64} className="w-14 h-14 object-contain" />
+              <Image src="/logo.final-1.png" alt="" width={64} height={64} className="w-14 h-14 object-contain logo-on-dark" />
               <div>
                 <div className="text-white font-black">{h.stripName}</div>
                 <div className="text-white/40 text-xs font-medium">{h.stripMeta}</div>

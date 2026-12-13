@@ -44,16 +44,27 @@ export default function ServicesPage() {
             <section className="bg-white py-20">
                 <div className="container mx-auto px-6">
                     <div className="grid sm:grid-cols-2 gap-6 max-w-5xl mx-auto">
-                        {items.map((item, i) => (
-                            <div
-                                key={i}
-                                className="bg-brand-cream/60 border border-brand-dark/5 rounded-3xl p-8 card-lift hover:border-brand-cyan/30 transition"
-                            >
-                                <div className="text-3xl mb-4">{item.icon}</div>
-                                <h3 className="text-xl font-black text-brand-dark mb-2">{item.title}</h3>
-                                <p className="text-sm text-brand-muted font-medium leading-relaxed">{item.desc}</p>
-                            </div>
-                        ))}
+                        {items.map((item, i) => {
+                            const gradients = [
+                                'bg-gradient-to-br from-[#003333] via-[#004d4d] to-[#009999] text-white',
+                                'bg-gradient-to-br from-[#F7E8CB] via-white to-[#E8F5F5] text-brand-dark border border-brand-cyan/15',
+                                'bg-gradient-to-br from-[#009999] via-[#007a7a] to-[#003333] text-white',
+                                'bg-gradient-to-br from-[#FFCC66]/30 via-[#F7E8CB] to-white text-brand-dark border border-brand-gold/25',
+                            ];
+                            const muted = i % 2 === 0 ? 'text-white/75' : 'text-brand-muted';
+                            return (
+                                <div
+                                    key={i}
+                                    className={`rounded-3xl p-8 card-lift relative overflow-hidden ${gradients[i % 4]}`}
+                                >
+                                    <div className="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+                                    <div className="relative z-10">
+                                        <div className="text-3xl mb-4">{item.icon}</div>
+                                        <h3 className="text-xl font-black mb-2">{item.title}</h3>
+                                        <p className={`text-sm font-medium leading-relaxed ${muted}`}>{item.desc}</p>
+                                    </div>
+                                </div>
+                            );})}
                     </div>
                 </div>
             </section>
@@ -108,7 +119,7 @@ export default function ServicesPage() {
             </section>
 
             {/* CTA */}
-            <section className="bg-brand-dark py-16">
+            <section className="bg-brand-dark bg-dark-scientific py-16">
                 <div className="container mx-auto px-6 text-center">
                     <h2 className="text-2xl md:text-3xl font-black text-white mb-4">{s.ctaTitle}</h2>
                     <p className="text-white/60 mb-8 max-w-lg mx-auto font-medium">{s.ctaDesc}</p>

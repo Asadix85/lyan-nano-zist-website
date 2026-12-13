@@ -104,7 +104,7 @@ export default function ProductsPage() {
                 </div>
             </section>
 
-            <section className="bg-brand-dark py-16">
+            <section className="bg-brand-dark bg-dark-scientific py-16">
                 <div className="container mx-auto px-6 text-center">
                     <h2 className="text-2xl md:text-3xl font-black text-white mb-4">{p.ctaTitle}</h2>
                     <p className="text-white/60 mb-8 max-w-lg mx-auto font-medium">{p.ctaDesc}</p>
