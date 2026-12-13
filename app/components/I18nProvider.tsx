@@ -1,114 +1,40 @@
 'use client';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { getDictionary } from '@/lib/i18n/dictionaries';
+import { defaults, deepMerge, type Extras } from '@/lib/i18n/defaults';
 
-import {
-    createContext,
-    useCallback,
-    useContext,
-    useEffect,
-    useMemo,
-    useState,
-} from 'react';
-import {
-    defaultLocale,
-    dictionaries,
-    getDictionary,
-    locales,
-    type Dictionary,
-    type Locale,
-} from '@/lib/i18n/dictionaries';
+export type Locale = 'fa' | 'en';
+type Merged = ReturnType<typeof getDictionary> & Extras;
+type I18nCtx = { locale: Locale; t: Merged; setLocale: (l: Locale) => void };
 
-type I18nContextValue = {
-    locale: Locale;
-    dir: 'rtl' | 'ltr';
-    t: Dictionary;
-    setLocale: (locale: Locale) => void;
-    locales: typeof locales;
-};
-
-const I18nContext = createContext<I18nContextValue | null>(null);
-
-const STORAGE_KEY = 'lyan-locale';
-
-function applyDocumentLocale(locale: Locale) {
-    const meta = locales.find((l) => l.code === locale) ?? locales[0];
-    if (typeof document === 'undefined') return;
-    document.documentElement.lang = locale;
-    document.documentElement.dir = meta.dir;
-}
-
-/** ادغام با فارسی برای کلیدهای صفحه‌ای که ممکن است در دیکشنری ناقص باشند */
-function resolveDictionary(locale: Locale): Dictionary {
-    const base = getDictionary('fa');
-    const current = getDictionary(locale);
-    return {
-        ...base,
-        ...current,
-        nav: { ...base.nav, ...current.nav },
-        brand: { ...base.brand, ...current.brand },
-        home: { ...base.home, ...current.home },
-        form: { ...base.form, ...current.form },
-        footer: { ...base.footer, ...current.footer },
-        about: { ...base.about, ...(current.about ?? {}) },
-        products: { ...base.products, ...(current.products ?? {}) },
-        services: { ...base.services, ...(current.services ?? {}) },
-        contact: { ...base.contact, ...(current.contact ?? {}) },
-        blog: { ...base.blog, ...(current.blog ?? {}) },
-    };
-}
+const Ctx = createContext<I18nCtx | null>(null);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-    const [locale, setLocaleState] = useState<Locale>(defaultLocale);
-    const [ready, setReady] = useState(false);
+    const [locale, setLocaleState] = useState<Locale>('fa');
 
     useEffect(() => {
         try {
-            const saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
-            if (saved && dictionaries[saved]) {
-                setLocaleState(saved);
-                applyDocumentLocale(saved);
-            } else {
-                applyDocumentLocale(defaultLocale);
-            }
-        } catch {
-            applyDocumentLocale(defaultLocale);
-        }
-        setReady(true);
+            const saved = localStorage.getItem('lyan-locale');
+            if (saved === 'fa' || saved === 'en') setLocaleState(saved);
+        } catch {}
     }, []);
 
-    const setLocale = useCallback((next: Locale) => {
-        setLocaleState(next);
-        applyDocumentLocale(next);
-        try {
-            localStorage.setItem(STORAGE_KEY, next);
-        } catch {
-            /* ignore */
-        }
-    }, []);
+    useEffect(() => {
+        document.documentElement.lang = locale;
+        document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr';
+        try { localStorage.setItem('lyan-locale', locale); } catch {}
+    }, [locale]);
 
-    const value = useMemo<I18nContextValue>(() => {
-        const meta = locales.find((l) => l.code === locale) ?? locales[0];
-        return {
-            locale,
-            dir: meta.dir,
-            t: resolveDictionary(locale),
-            setLocale,
-            locales,
-        };
-    }, [locale, setLocale]);
+    const value = useMemo<I18nCtx>(() => {
+        const t = deepMerge(defaults[locale], getDictionary(locale)) as Merged;
+        return { locale, t, setLocale: setLocaleState };
+    }, [locale]);
 
-    return (
-        <I18nContext.Provider value={value}>
-            <div dir={value.dir} lang={locale}>
-                {children}
-            </div>
-        </I18nContext.Provider>
-    );
+    return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-export function useI18n() {
-    const ctx = useContext(I18nContext);
-    if (!ctx) {
-        throw new Error('useI18n must be used within I18nProvider');
-    }
+export function useI18n(): I18nCtx {
+    const ctx = useContext(Ctx);
+    if (!ctx) throw new Error('useI18n must be used within I18nProvider');
     return ctx;
 }

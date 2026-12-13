@@ -2,207 +2,154 @@
 
 @theme {
   --font-sans: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
-
   --color-brand-dark: #003333;
+  --color-brand-deep: #012a2a;
   --color-brand-cyan: #009999;
+  --color-brand-glow: #17e3d4;
   --color-brand-gold: #ffcc66;
+  --color-brand-golddeep: #e8a23d;
   --color-brand-cream: #f7e8cb;
+  --color-brand-paper: #fbf4e6;
   --color-brand-soft: #e8f5f5;
   --color-brand-muted: #4a6b6b;
+  --color-brand-coral: #ff5c5c;
+  --color-brand-coraldeep: #c93b3b;
+  --color-brand-ok: #2fbf71;
+  --color-brand-warn: #ffb020;
+  --color-brand-danger: #d64545;
+  --color-brand-info: #3aa7ff;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; scrollbar-color: #009999 #012a2a; scrollbar-width: thin; }
+  body { background: #f7e8cb; color: #012a2a; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #ffcc66; color: #012a2a; }
+  :focus-visible { outline: 2px solid #17e3d4; outline-offset: 3px; border-radius: 6px; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #012a2a; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #009999, #e8a23d); border-radius: 8px; border: 2px solid #012a2a; }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #17e3d4, #ffcc66); }
+  select {
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23009999' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-size: 16px; background-position: left 0.9rem center;
+    padding-inline-end: 2.5rem;
   }
+  [dir="ltr"] select { background-position: right 0.9rem center; }
+  option { background: #ffffff; color: #012a2a; font-weight: 600; }
+  input[type="range"] { accent-color: #009999; }
 }
 
 @layer utilities {
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-12px);
-    }
-  }
-  @keyframes pulse-soft {
-    0%,
-    100% {
-      opacity: 0.55;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-  @keyframes scaleIn {
-    from {
-      opacity: 0;
-      transform: scale(0.92);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-  @keyframes spin-slow {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @keyframes spin-reverse {
-    from {
-      transform: rotate(360deg);
-    }
-    to {
-      transform: rotate(0deg);
-    }
-  }
-  @keyframes shimmer {
-    0% {
-      background-position: -200% center;
-    }
-    100% {
-      background-position: 200% center;
-    }
-  }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes pulse-soft { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  @keyframes scaleIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+  @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+  @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(60px, 40px) scale(1.15); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes dnaFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 40; } }
+  @keyframes sway { from { transform: rotate(-1.7deg); } to { transform: rotate(1.7deg); } }
+  @keyframes approach { 0% { transform: translate(320px, -100px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(320px, 84px); opacity: 1; } }
+  @keyframes receptorPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+  @keyframes guideFade { 0%, 80% { opacity: 0.7; } 100% { opacity: 0; } }
+  @keyframes inject { to { stroke-dashoffset: 0; } }
+  @keyframes headEmpty { to { opacity: 0.12; } }
+  @keyframes hostFade { to { opacity: 0.08; } }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.2); } 70% { transform: scale(1.15); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes crackDraw { to { stroke-dashoffset: 0; } }
+  @keyframes shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3px, 1px); } 50% { transform: translate(3px, -1px); } 75% { transform: translate(-2px, -1px); } }
+  @keyframes splitL { to { transform: translate(-26px, 8px) rotate(-7deg); opacity: 0.45; } }
+  @keyframes splitR { to { transform: translate(26px, 8px) rotate(7deg); opacity: 0.45; } }
+  @keyframes burst { 0% { opacity: 0; transform: scale(0.2); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes release { 0% { transform: translate(0, 0); } 100% { transform: translate(var(--dx), var(--dy)); } }
+  @keyframes bob { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-7px) rotate(4deg); } }
+  @keyframes targetPulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(0, 153, 153, 0.14); } 50% { box-shadow: 0 0 0 9px rgba(0, 153, 153, 0.22); } }
+  @keyframes popNum { 0% { transform: scale(0.6); opacity: 0.3; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes drawOk { to { stroke-dashoffset: 0; } }
+  @keyframes popDown { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes popUp { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-  .animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
-  }
-  .animate-fade-in {
-    animation: fadeIn 0.7s ease-out forwards;
-  }
-  .animate-float {
-    animation: float 5s ease-in-out infinite;
-  }
-  .animate-pulse-soft {
-    animation: pulse-soft 3s ease-in-out infinite;
-  }
-  .animate-scale-in {
-    animation: scaleIn 0.6s ease-out forwards;
-  }
-  .animate-spin-slow {
-    animation: spin-slow 28s linear infinite;
-  }
-  .animate-spin-reverse {
-    animation: spin-reverse 22s linear infinite;
-  }
-
-  .bg-scientific {
-    background-image:
-            radial-gradient(circle at 20% 30%, rgba(0, 153, 153, 0.06) 0%, transparent 50%),
-            radial-gradient(circle at 80% 70%, rgba(255, 204, 102, 0.05) 0%, transparent 45%),
-            linear-gradient(180deg, #f7e8cb 0%, #e8f5f5 100%);
-  }
-
+  .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+  .animate-fade-in { animation: fadeIn 0.7s ease-out forwards; }
+  .animate-float { animation: float 5s ease-in-out infinite; }
+  .animate-pulse-soft { animation: pulse-soft 3s ease-in-out infinite; }
+  .animate-scale-in { animation: scaleIn 0.6s ease-out forwards; }
+  .animate-spin-slow { animation: spin-slow 28s linear infinite; }
+  .animate-spin-reverse { animation: spin-reverse 22s linear infinite; }
+  .bg-scientific { background-image: radial-gradient(circle at 20% 30%, rgba(0,153,153,0.06) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255,204,102,0.05) 0%, transparent 45%), linear-gradient(180deg, #f7e8cb 0%, #e8f5f5 100%); }
   .bg-dark-scientific {
     background-color: #003333;
     background-image:
-      /* نقاط مینیمال */
             radial-gradient(rgba(0, 153, 153, 0.18) 1px, transparent 1px),
-              /* درخشش نرم گوشه‌ها */
             radial-gradient(circle at 12% 18%, rgba(0, 153, 153, 0.2) 0%, transparent 42%),
             radial-gradient(circle at 88% 78%, rgba(255, 204, 102, 0.1) 0%, transparent 38%),
-              /* خطوط مورب خیلی محو */
-            repeating-linear-gradient(
-                    -18deg,
-                    transparent 0,
-                    transparent 48px,
-                    rgba(0, 153, 153, 0.035) 48px,
-                    rgba(0, 153, 153, 0.035) 49px
-            );
-    background-size:
-            28px 28px,
-            auto,
-            auto,
-            auto;
+            repeating-linear-gradient(-18deg, transparent 0, transparent 48px, rgba(0, 153, 153, 0.035) 48px, rgba(0, 153, 153, 0.035) 49px);
+    background-size: 28px 28px, auto, auto, auto;
   }
+  .logo-on-dark { filter: brightness(0) invert(0.93) sepia(0.45) saturate(2.2) hue-rotate(5deg) brightness(1.05); }
+  .logo-on-dark-gold { filter: brightness(0) invert(0.82) sepia(0.55) saturate(4) hue-rotate(2deg) brightness(1.08); }
+  .card-lift { transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
+  .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -12px rgba(0, 51, 51, 0.15); }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal-visible { opacity: 1; transform: translateY(0); }
+  .reveal-child { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--rd, 0ms); }
+  .reveal-visible .reveal-child { opacity: 1; transform: translateY(0); }
+  .btn-shimmer { background-size: 200% auto; background-image: linear-gradient(110deg, #ffcc66 0%, #ffe5a0 45%, #ffcc66 60%, #ffcc66 100%); animation: shimmer 3.5s linear infinite; }
 
-  /* لوگو روی پس‌زمینه تیره → رنگ مکمل کرم/طلایی */
-  .logo-on-dark {
-    filter: brightness(0) invert(0.93) sepia(0.45) saturate(2.2) hue-rotate(5deg) brightness(1.05);
-  }
+  .grain-overlay { position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0.045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E"); }
+  .aurora-blob { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+  .animate-drift { animation: drift 26s ease-in-out infinite alternate; }
+  .animate-drift-rev { animation: drift 32s ease-in-out infinite alternate-reverse; }
+  .marquee-track { display: flex; width: max-content; direction: ltr; animation: marquee 34s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .dna { stroke-dasharray: 60; animation: dnaFlow 3.2s ease-in-out infinite alternate; }
+  .leg { transform-origin: 210px 366px; animation: sway 5s ease-in-out infinite alternate; }
+  .leg-2 { animation-delay: 0.7s; } .leg-3 { animation-delay: 1.3s; } .leg-4 { animation-delay: 0.4s; } .leg-5 { animation-delay: 1s; } .leg-6 { animation-delay: 1.7s; }
+  .pop-anim { display: inline-block; animation: popNum 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .target-pulse { animation: targetPulse 1.8s ease-in-out infinite; }
+  .ok-circle { stroke-dasharray: 260; stroke-dashoffset: 260; animation: drawOk 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .ok-check { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawOk 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards; }
 
-  .logo-on-dark-gold {
-    filter: brightness(0) invert(0.82) sepia(0.55) saturate(4) hue-rotate(2deg) brightness(1.08);
-  }
+  .select-pop-down { animation: popDown 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+  .select-pop-up { animation: popUp 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+  .pop-scroll { scrollbar-width: thin; scrollbar-color: #009999 #e8f5f5; }
+  .pop-scroll::-webkit-scrollbar { width: 8px; }
+  .pop-scroll::-webkit-scrollbar-track { background: #e8f5f5; border-radius: 8px; }
+  .pop-scroll::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #009999, #e8a23d); border-radius: 8px; border: 2px solid #e8f5f5; }
+  .pop-scroll::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #17e3d4, #ffcc66); }
 
-  .card-lift {
-    transition:
-            transform 0.35s ease,
-            box-shadow 0.35s ease,
-            border-color 0.35s ease;
-  }
-  .card-lift:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px -12px rgba(0, 51, 51, 0.15);
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-            opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .reveal-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .btn-shimmer {
-    background-size: 200% auto;
-    background-image: linear-gradient(
-            110deg,
-            #ffcc66 0%,
-            #ffe5a0 45%,
-            #ffcc66 60%,
-            #ffcc66 100%
-    );
-    animation: shimmer 3.5s linear infinite;
-  }
+  .s1-phage { animation: approach 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .receptor { animation: receptorPulse 1.4s ease-in-out infinite; }
+  .guide { stroke-dasharray: 5 7; animation: guideFade 2.6s forwards; }
+  .inject-dna { stroke-dasharray: 330; stroke-dashoffset: 330; animation: inject 2.6s ease-in-out 0.4s forwards; }
+  .head-empty { animation: headEmpty 2.4s ease-in-out 0.6s forwards; }
+  .host-dna { animation: hostFade 1.6s ease-in 1s forwards; }
+  .mini-pop { opacity: 0; animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .phage-ghost { opacity: 0.28; }
+  .crack { stroke-dasharray: 120; stroke-dashoffset: 120; animation: crackDraw 0.5s ease-out 0.55s forwards; }
+  .half-l { animation: shake 0.5s ease-in-out, splitL 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards; }
+  .half-r { animation: shake 0.5s ease-in-out, splitR 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards; }
+  .burst line { transform-origin: 320px 310px; opacity: 0; animation: burst 1s ease-out 0.7s forwards; }
+  .release-m { animation: release 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .bob { animation: bob 3s ease-in-out infinite alternate; }
+  .dish-ring { transform-origin: 320px 220px; animation: spin-slow 50s linear infinite; }
+  .amb { animation: pulse-soft 4s ease-in-out infinite; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  .animate-float,
-  .animate-spin-slow,
-  .animate-spin-reverse,
-  .animate-pulse-soft,
-  .btn-shimmer {
-    animation: none !important;
-  }
-  .card-lift:hover {
-    transform: none;
-  }
+  html { scroll-behavior: auto; }
+  .reveal, .reveal-child { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .animate-float, .animate-spin-slow, .animate-spin-reverse, .animate-pulse-soft, .btn-shimmer,
+  .animate-drift, .animate-drift-rev, .dna, .leg, .marquee-track, .target-pulse,
+  .s1-phage, .receptor, .guide, .inject-dna, .head-empty, .host-dna, .mini-pop,
+  .crack, .half-l, .half-r, .burst line, .release-m, .bob, .dish-ring, .amb, .pop-anim,
+  .select-pop-down, .select-pop-up { animation: none !important; }
+  .mini-pop { opacity: 1 !important; }
+  .inject-dna, .crack, .ok-circle, .ok-check { stroke-dashoffset: 0 !important; }
+  .marquee-track { flex-wrap: wrap; width: auto; }
+  .card-lift:hover { transform: none; }
 }

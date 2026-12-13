@@ -268,7 +268,7 @@ const fa: Dictionary = {
     heroTitle3Highlight: 'یک قطره آنتی‌بیوتیک',
     heroTitle3After: 'در شیر',
     heroDesc:
-      'با فناوری باکتریوفاژهای اختصاصی «فاژپروار»، بدون دور ریختن شیر و بدون دوره پرهیز مصرف، گله را درمان کنید و راندمان تولید را حفظ کنید.',
+        'با فناوری باکتریوفاژهای اختصاصی «فاژپروار»، بدون دور ریختن شیر و بدون دوره پرهیز مصرف، گله را درمان کنید و راندمان تولید را حفظ کنید.',
     phageName: 'فاژپروار',
     stat1Value: '۰ روز',
     stat1Label: 'Withdrawal',
@@ -283,7 +283,7 @@ const fa: Dictionary = {
     benefitsSubtitle: 'تحول در سلامت پستان دام، بدون آسیب به بافت و بدون افت راندمان کارخانه لبنی',
     benefit1Title: 'حذف رد آنتی‌بیوتیک در شیر',
     benefit1Desc:
-      'باکتریوفاژها پروتئین‌های کاملاً زیستی هستند؛ هیچ پسماند شیمیایی در شیر باقی نمی‌گذارند و تداخل تستی در آزمایشگاه کارخانجات لبنی ایجاد نمی‌کنند.',
+        'باکتریوفاژها پروتئین‌های کاملاً زیستی هستند؛ هیچ پسماند شیمیایی در شیر باقی نمی‌گذارند و تداخل تستی در آزمایشگاه کارخانجات لبنی ایجاد نمی‌کنند.',
     benefit2Title: 'افزایش تولید و سودآوری',
     benefit2Desc: 'جلوگیری از حذف شیر روزانه؛ تمام شیر دوشیده‌شده در طول درمان قابل تحویل است.',
     benefit3Title: 'درمان بهینه و تخصصی',
@@ -318,7 +318,7 @@ const fa: Dictionary = {
     consultTitle1: 'مشاوره تخصصی',
     consultTitle2: 'و سفارش پایلوت',
     consultDesc:
-      'اطلاعات دامداری را ثبت کنید تا کارشناسان وتِک و بیوتکنولوژی فاژپروار برای هماهنگی تست پایلوت و ارسال کاتالوگ فنی با شما تماس بگیرند.',
+        'اطلاعات دامداری را ثبت کنید تا کارشناسان وتِک و بیوتکنولوژی فاژپروار برای هماهنگی تست پایلوت و ارسال کاتالوگ فنی با شما تماس بگیرند.',
     consultItem1: 'مشاوره رایگان با تیم تخصصی',
     consultItem2: 'کاتالوگ فنی فاژپروار',
     consultItem3: 'امکان اجرای پایلوت در فارم',
@@ -352,7 +352,7 @@ const fa: Dictionary = {
   },
   footer: {
     aboutText:
-      'شرکت دانش‌بنیان فعال در حوزه زیست‌فناوری و نانوتکنولوژی با تمرکز بر کیت‌های تشخیصی مبتنی بر باکتریوفاژ.',
+        'شرکت دانش‌بنیان فعال در حوزه زیست‌فناوری و نانوتکنولوژی با تمرکز بر کیت‌های تشخیصی مبتنی بر باکتریوفاژ.',
     quickLinks: 'دسترسی سریع',
     technology: 'فناوری',
     contactInfo: 'اطلاعات تماس',
@@ -508,7 +508,7 @@ const en: Dictionary = {
     heroTitle3Highlight: 'a single drop of antibiotic',
     heroTitle3After: 'in milk',
     heroDesc:
-      'With proprietary bacteriophage technology “PhageParvar”, treat your herd without discarding milk and without withdrawal periods — keep production quality and yield at their peak.',
+        'With proprietary bacteriophage technology “PhageParvar”, treat your herd without discarding milk and without withdrawal periods — keep production quality and yield at their peak.',
     phageName: 'PhageParvar',
     stat1Value: '0 days',
     stat1Label: 'Withdrawal',
@@ -521,16 +521,16 @@ const en: Dictionary = {
     benefitsEyebrow: 'Core benefits',
     benefitsTitle: 'Beyond antibiotics',
     benefitsSubtitle:
-      'Better udder health without tissue damage and without loss of dairy plant efficiency',
+        'Better udder health without tissue damage and without loss of dairy plant efficiency',
     benefit1Title: 'No antibiotic residues in milk',
     benefit1Desc:
-      'Bacteriophages are fully biological proteins; they leave no chemical residues in milk and do not interfere with dairy laboratory tests.',
+        'Bacteriophages are fully biological proteins; they leave no chemical residues in milk and do not interfere with dairy laboratory tests.',
     benefit2Title: 'Higher yield and profitability',
     benefit2Desc:
-      'No daily milk discard due to drug withdrawal; all milk produced during treatment can be delivered to the dairy.',
+        'No daily milk discard due to drug withdrawal; all milk produced during treatment can be delivered to the dairy.',
     benefit3Title: 'Precise, specialized therapy',
     benefit3Desc:
-      'Phages lyse only the mastitis-causing bacteria; the beneficial quarter flora remains intact.',
+        'Phages lyse only the mastitis-causing bacteria; the beneficial quarter flora remains intact.',
     compareEyebrow: 'Scientific comparison',
     compareTitle: 'PhageParvar',
     compareVs: 'vs',
@@ -561,7 +561,7 @@ const en: Dictionary = {
     consultTitle1: 'Expert consultation',
     consultTitle2: '& farm pilot',
     consultDesc:
-      'Share your farm details so PhageParvar vet-tech and biotech specialists can arrange a pilot test and send the technical catalog.',
+        'Share your farm details so PhageParvar vet-tech and biotech specialists can arrange a pilot test and send the technical catalog.',
     consultItem1: 'Free consultation with the specialist team',
     consultItem2: 'PhageParvar technical catalog',
     consultItem3: 'On-farm pilot option',
@@ -595,7 +595,7 @@ const en: Dictionary = {
   },
   footer: {
     aboutText:
-      'A knowledge-based company in biotechnology and nanotechnology, focused on bacteriophage-based diagnostic kits.',
+        'A knowledge-based company in biotechnology and nanotechnology, focused on bacteriophage-based diagnostic kits.',
     quickLinks: 'Quick links',
     technology: 'Technology',
     contactInfo: 'Contact',
@@ -751,7 +751,7 @@ const nl: Dictionary = {
     heroTitle3Highlight: 'een druppel antibioticum',
     heroTitle3After: 'in de melk',
     heroDesc:
-      'Met de gepatenteerde bacteriofaagtechnologie “PhageParvar” behandelt u uw kudde zonder melkdumping en zonder wachttijd — kwaliteit en productie blijven op peil.',
+        'Met de gepatenteerde bacteriofaagtechnologie “PhageParvar” behandelt u uw kudde zonder melkdumping en zonder wachttijd — kwaliteit en productie blijven op peil.',
     phageName: 'PhageParvar',
     stat1Value: '0 dagen',
     stat1Label: 'Wachttijd',
@@ -764,16 +764,16 @@ const nl: Dictionary = {
     benefitsEyebrow: 'Kernvoordelen',
     benefitsTitle: 'Verder dan antibiotica',
     benefitsSubtitle:
-      'Betere uiergezondheid zonder weefselschade en zonder verlies van efficiëntie in de zuivelfabriek',
+        'Betere uiergezondheid zonder weefselschade en zonder verlies van efficiëntie in de zuivelfabriek',
     benefit1Title: 'Geen antibioticumresiduen in melk',
     benefit1Desc:
-      'Bacteriofagen zijn volledig biologische eiwitten; ze laten geen chemische residuen achter in melk en verstoren geen laboratoriumtests van zuivelbedrijven.',
+        'Bacteriofagen zijn volledig biologische eiwitten; ze laten geen chemische residuen achter in melk en verstoren geen laboratoriumtests van zuivelbedrijven.',
     benefit2Title: 'Hogere opbrengst en winst',
     benefit2Desc:
-      'Geen dagelijkse melkdumping door medicijnwachttijd; alle melk tijdens de behandeling mag naar de fabriek.',
+        'Geen dagelijkse melkdumping door medicijnwachttijd; alle melk tijdens de behandeling mag naar de fabriek.',
     benefit3Title: 'Precieze, gerichte therapie',
     benefit3Desc:
-      'Fagen lyseren alleen de mastitisveroorzakende bacteriën; de nuttige kwartierflora blijft intact.',
+        'Fagen lyseren alleen de mastitisveroorzakende bacteriën; de nuttige kwartierflora blijft intact.',
     compareEyebrow: 'Wetenschappelijke vergelijking',
     compareTitle: 'PhageParvar',
     compareVs: 'versus',
@@ -804,7 +804,7 @@ const nl: Dictionary = {
     consultTitle1: 'Deskundig advies',
     consultTitle2: '& boerderijpilot',
     consultDesc:
-      'Registreer uw bedrijfsgegevens zodat de vet-tech- en biotech-specialisten van PhageParvar een pilot kunnen plannen en de technische catalogus sturen.',
+        'Registreer uw bedrijfsgegevens zodat de vet-tech- en biotech-specialisten van PhageParvar een pilot kunnen plannen en de technische catalogus sturen.',
     consultItem1: 'Gratis advies van het specialistenteam',
     consultItem2: 'Technische catalogus PhageParvar',
     consultItem3: 'Pilot op het bedrijf mogelijk',
@@ -838,7 +838,7 @@ const nl: Dictionary = {
   },
   footer: {
     aboutText:
-      'Een kennisgedreven bedrijf in biotechnologie en nanotechnologie, gericht op diagnostische kits op basis van bacteriofagen.',
+        'Een kennisgedreven bedrijf in biotechnologie en nanotechnologie, gericht op diagnostische kits op basis van bacteriofagen.',
     quickLinks: 'Snelle links',
     technology: 'Technologie',
     contactInfo: 'Contact',

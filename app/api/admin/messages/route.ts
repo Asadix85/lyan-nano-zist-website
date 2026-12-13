@@ -1,60 +1,45 @@
-import { getAuthFromRequest } from '@/lib/supabase/server';
-import { jsonError, jsonOk, mapDbError } from '@/lib/api-response';
+import { requireAdmin, unauthorized } from '@/lib/adminAuth';
 
-export const runtime = 'nodejs';
-export const dynamic = 'force-dynamic';
-
-/** GET — list messages (authenticated only) */
-export async function GET(request: Request) {
-  const auth = await getAuthFromRequest(request);
-  if (!auth) {
-    return jsonError('Unauthorized', 401);
-  }
-
-  const { data, error } = await auth.client
-    .from('messages')
-    .select('id, name, email, subject, message, status, created_at')
-    .order('created_at', { ascending: false })
-    .limit(200);
-
-  if (error) {
-    console.error('[admin/messages] list failed', error.code ?? error.message);
-    return jsonError(mapDbError(error.code, 'Failed to load messages'), 500);
-  }
-
-  return jsonOk({ data: data ?? [] });
+export async function GET(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth) return unauthorized();
+  const { data, error } = await auth.db.from('messages').select('*').order('created_at', { ascending: false }).limit(500);
+  if (error) return Response.json({ ok: false, error: error.message }, { status: 500 });
+  return Response.json({ ok: true, data: data ?? [] });
 }
 
-/** PATCH — mark message as read */
-export async function PATCH(request: Request) {
-  const auth = await getAuthFromRequest(request);
-  if (!auth) {
-    return jsonError('Unauthorized', 401);
-  }
+export async function PATCH(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth) return unauthorized();
+  const b = await req.json().catch(() => ({}));
+  const ids: (number | string)[] = Array.isArray(b.ids) ? b.ids : b.id != null ? [b.id] : [];
+  const status = b.status === 'unread' ? 'unread' : 'read';
+  if (!ids.length) return Response.json({ ok: false, error: 'missing id' }, { status: 400 });
+  const { error } = await auth.db.from('messages').update({ status }).in('id', ids);
+  if (error) return Response.json({ ok: false, error: error.message }, { status: 500 });
+  return Response.json({ ok: true });
+}
 
-  let body: { id?: unknown; status?: unknown };
-  try {
-    body = await request.json();
-  } catch {
-    return jsonError('Invalid JSON', 400);
-  }
+export async function POST(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth) return unauthorized();
+  const b = await req.json().catch(() => ({}));
+  if (!b.name || !b.email) return Response.json({ ok: false, error: 'missing fields' }, { status: 400 });
+  const { data, error } = await auth.db.from('messages').insert({
+    name: String(b.name).slice(0, 120), email: String(b.email).slice(0, 254),
+    subject: String(b.subject ?? '').slice(0, 200), message: String(b.message ?? '').slice(0, 3000),
+    status: b.status === 'unread' ? 'unread' : 'read',
+  }).select().single();
+  if (error) return Response.json({ ok: false, error: error.message }, { status: 500 });
+  return Response.json({ ok: true, data });
+}
 
-  const id = typeof body.id === 'number' ? body.id : Number(body.id);
-  if (!Number.isFinite(id) || id <= 0) {
-    return jsonError('Invalid id', 400);
-  }
-
-  const status = body.status === 'read' || body.status === 'unread' ? body.status : 'read';
-
-  const { error } = await auth.client
-    .from('messages')
-    .update({ status })
-    .eq('id', id);
-
-  if (error) {
-    console.error('[admin/messages] update failed', error.code ?? error.message);
-    return jsonError(mapDbError(error.code, 'Update failed'), 500);
-  }
-
-  return jsonOk();
+export async function DELETE(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth) return unauthorized();
+  const id = new URL(req.url).searchParams.get('id');
+  if (!id) return Response.json({ ok: false, error: 'missing id' }, { status: 400 });
+  const { error } = await auth.db.from('messages').delete().eq('id', id);
+  if (error) return Response.json({ ok: false, error: error.message }, { status: 500 });
+  return Response.json({ ok: true });
 }

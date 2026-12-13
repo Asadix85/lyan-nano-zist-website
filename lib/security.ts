@@ -1,34 +1,20 @@
-/**
- * ابزارهای امنیتی سمت کلاینت برای فرم‌ها
- */
-
-/** محدود کردن طول و حذف کاراکترهای کنترلی خطرناک */
-export function sanitizeText(input: string, maxLen = 2000): string {
-  return input
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-    .trim()
-    .slice(0, maxLen);
+export function sanitizeText(value: string, max = 2000): string {
+  return value.replace(/[<>]/g, '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max);
 }
-
-export function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 254;
+export function isValidEmail(v: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 }
-
-export function isValidIranPhone(phone: string): boolean {
-  const cleaned = phone.replace(/[\s\-()]/g, '');
-  return /^(?:\+98|0)?9\d{9}$/.test(cleaned) || /^\+?[\d\s\-]{8,16}$/.test(cleaned);
+export function isValidPhone(v: string): boolean {
+  const d = v.replace(/\D/g, '');
+  return d.length >= 7 && d.length <= 15;
 }
-
-/** Rate limit سمت کلاینت — فقط برای UX؛ محدودیت واقعی در API سمت سرور اعمال می‌شود */
-const RATE_KEY = 'lyan-form-rate';
-
-export function canSubmitForm(minIntervalMs = 15000): boolean {
+export function canSubmitForm(cooldownMs = 12000): boolean {
+  if (typeof window === 'undefined') return true;
   try {
-    const last = Number(localStorage.getItem(RATE_KEY) || 0);
-    if (Date.now() - last < minIntervalMs) return false;
-    localStorage.setItem(RATE_KEY, String(Date.now()));
+    const last = Number(localStorage.getItem('lyan-last-submit') || 0);
+    const now = Date.now();
+    if (now - last < cooldownMs) return false;
+    localStorage.setItem('lyan-last-submit', String(now));
     return true;
-  } catch {
-    return true;
-  }
+  } catch { return true; }
 }
