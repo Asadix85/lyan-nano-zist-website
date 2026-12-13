@@ -124,6 +124,124 @@ export type Dictionary = {
     rights: string;
     madeWith: string;
   };
+  about: {
+    eyebrow: string;
+    title: string;
+    titleHighlight: string;
+    intro: string;
+    storyEyebrow: string;
+    storyTitle: string;
+    storyP1: string;
+    storyP2: string;
+    missionTitle: string;
+    missionText: string;
+    visionTitle: string;
+    visionText: string;
+    valuesEyebrow: string;
+    valuesTitle: string;
+    v1Title: string;
+    v1Desc: string;
+    v2Title: string;
+    v2Desc: string;
+    v3Title: string;
+    v3Desc: string;
+    v4Title: string;
+    v4Desc: string;
+    ctaTitle: string;
+    ctaDesc: string;
+    ctaBtn: string;
+  };
+  products: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    stat1: string;
+    stat1Label: string;
+    stat2: string;
+    stat2Label: string;
+    stat3: string;
+    stat3Label: string;
+    whatTitle: string;
+    whatEyebrow: string;
+    whatP1: string;
+    whatP2: string;
+    pilotBtn: string;
+    feature1: string;
+    feature2: string;
+    feature3: string;
+    feature4: string;
+    feature5: string;
+    compareTitle: string;
+    phageCol: string;
+    antiCol: string;
+    p1: string;
+    p2: string;
+    p3: string;
+    p4: string;
+    a1: string;
+    a2: string;
+    a3: string;
+    a4: string;
+    ctaTitle: string;
+    ctaDesc: string;
+    ctaBtn: string;
+  };
+  services: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    s1Title: string;
+    s1Desc: string;
+    s2Title: string;
+    s2Desc: string;
+    s3Title: string;
+    s3Desc: string;
+    s4Title: string;
+    s4Desc: string;
+    howEyebrow: string;
+    howTitle: string;
+    step1: string;
+    step1Desc: string;
+    step2: string;
+    step2Desc: string;
+    step3: string;
+    step3Desc: string;
+    step4: string;
+    step4Desc: string;
+    whyEyebrow: string;
+    whyTitle: string;
+    why1: string;
+    why2: string;
+    why3: string;
+    ctaTitle: string;
+    ctaDesc: string;
+    ctaBtn: string;
+  };
+  contact: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+    send: string;
+    sending: string;
+    success: string;
+    error: string;
+    infoTitle: string;
+    addressLabel: string;
+    address: string;
+    phoneLabel: string;
+    emailLabel: string;
+  };
+  blog: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    empty: string;
+    readMore: string;
+  };
 };
 
 const fa: Dictionary = {
@@ -245,6 +363,124 @@ const fa: Dictionary = {
     address: 'اصفهان، مرکز رشد و فناوری',
     rights: 'شرکت دانش‌بنیان لیان نانو زیست. تمامی حقوق محفوظ است.',
     madeWith: 'طراحی و توسعه با',
+  },
+  about: {
+    eyebrow: 'شرکت دانش‌بنیان',
+    title: 'درباره',
+    titleHighlight: 'لیان نانو زیست',
+    intro: 'ما با ترکیب دانش زیست‌فناوری و نانوتکنولوژی، کیت‌های تشخیصی مبتنی بر باکتریوفاژ را برای صنایع غذایی و دامداری طراحی و توسعه می‌دهیم.',
+    storyEyebrow: 'داستان ما',
+    storyTitle: 'از ایده تا راهکار عملی برای ایمنی غذایی',
+    storyP1: 'لیان نانو زیست یک شرکت استارتاپی دانش‌بنیان در حوزه زیست‌فناوری و نانوتکنولوژی است که با تمرکز بر طراحی و توسعه کیت‌های نوین تشخیصی بر پایه باکتریوفاژها، به دنبال ارائه راهکارهای دقیق و سریع برای صنایع غذایی و دامداری‌ها است.',
+    storyP2: 'توسعه راهکارهای باکتریوفاژمحور — از جمله فاژپروار برای درمان ورم پستان بدون آنتی‌بیوتیک — به‌منظور ارتقای سلامت دام، ایمنی شیر و کاهش مقاومت میکروبی.',
+    missionTitle: 'مأموریت',
+    missionText: 'توسعه راهکارهای باکتریوفاژمحور برای ارتقای سلامت دام، ایمنی شیر و کاهش مقاومت میکروبی.',
+    visionTitle: 'چشم‌انداز',
+    visionText: 'تبدیل شدن به مرجع منطقه‌ای فناوری فاژ در تشخیص و درمان بیولوژیک صنایع غذایی و دامداری.',
+    valuesEyebrow: 'ارزش‌ها',
+    valuesTitle: 'آنچه به آن پایبندیم',
+    v1Title: 'نوآوری علمی',
+    v1Desc: 'تکیه بر آخرین دستاوردهای زیست‌فناوری و نانوتکنولوژی برای خلق راهکارهای نسل جدید.',
+    v2Title: 'دقت و اعتبار',
+    v2Desc: 'هر کیت با استانداردهای سخت‌گیرانه اعتبارسنجی می‌شود تا نتایج قابل‌اعتماد ارائه دهد.',
+    v3Title: 'تعهد به سلامت',
+    v3Desc: 'هدف نهایی ما ارتقای ایمنی غذایی و سلامت دام برای حفاظت از جامعه است.',
+    v4Title: 'پایداری و طبیعت',
+    v4Desc: 'استفاده از قدرت طبیعی فاژها به‌جای روش‌های شیمیایی و آسیب‌زا.',
+    ctaTitle: 'آماده همکاری هستید؟',
+    ctaDesc: 'برای مشاوره تخصصی یا آشنایی بیشتر با محصولات با ما در تماس باشید.',
+    ctaBtn: 'تماس با ما',
+  },
+  products: {
+    eyebrow: 'محصول محوری لیان نانو زیست',
+    title: 'فاژپروار',
+    intro: 'سوسپانسیون درمانی مبتنی بر باکتریوفاژ برای درمان هدفمند ورم پستان — بدون یک قطره آنتی‌بیوتیک در شیر و بدون دوره پرهیز مصرف.',
+    stat1: '۰ روز',
+    stat1Label: 'دوره پرهیز مصرف شیر (Withdrawal)',
+    stat2: '۱۰۰٪',
+    stat2Label: 'تارگت اختصاصی پاتوژن عامل ورم',
+    stat3: '+۱۵٪',
+    stat3Label: 'حفظ تناژ شیر قابل فروش',
+    whatTitle: 'فاژپروار چیست؟',
+    whatEyebrow: 'سوسپانسیون درمانی',
+    whatP1: 'فاژپروار یک راهکار بیولوژیک مبتنی بر باکتریوفاژهای اختصاصی است که برای درمان ورم پستان در دامداری‌های صنعتی طراحی شده. برخلاف آنتی‌بیوتیک‌های وسیع‌الطیف، فاژها فقط باکتری عامل بیماری را هدف قرار می‌دهند و فلور مفید پستان را حفظ می‌کنند.',
+    whatP2: 'مهم‌ترین مزیت عملی برای دامدار: صفر روز دوره پرهیز مصرف شیر — یعنی در طول درمان نیازی به دور ریختن شیر نیست و تمام تولید قابل تحویل به کارخانه لبنی باقی می‌ماند.',
+    pilotBtn: 'درخواست پایلوت فارم',
+    feature1: 'بدون باقی‌مانده آنتی‌بیوتیک در شیر',
+    feature2: 'بدون ایجاد مقاومت دارویی (AMR)',
+    feature3: 'کاهش سریع شاخص SCC',
+    feature4: 'حفظ فلور مفید کارتیه',
+    feature5: 'مناسب دامداری‌های صنعتی',
+    compareTitle: 'مقایسه سریع با آنتی‌بیوتیک',
+    phageCol: 'فاژپروار',
+    antiCol: 'آنتی‌بیوتیک رایج',
+    p1: 'صفر روز Withdrawal',
+    p2: 'تارگت اختصاصی پاتوژن',
+    p3: 'بدون AMR',
+    p4: 'کاهش سریع SCC',
+    a1: '۳ تا ۷ روز دورریز شیر',
+    a2: 'تخریب فلور مفید',
+    a3: 'ایجاد مقاومت دارویی',
+    a4: 'کاهش کند و نوسانی SCC',
+    ctaTitle: 'آماده اجرای پایلوت در فارم خود هستید؟',
+    ctaDesc: 'اطلاعات دامداری را ثبت کنید تا تیم فاژپروار برای هماهنگی تست پایلوت با شما تماس بگیرد.',
+    ctaBtn: 'ثبت درخواست مشاوره',
+  },
+  services: {
+    eyebrow: 'خدمات تخصصی',
+    title: 'آنچه ارائه می‌دهیم',
+    intro: 'از تشخیص تا درمان بیولوژیک — راهکارهای فاژمحور برای صنایع غذایی و دامداری.',
+    s1Title: 'مشاوره تخصصی دامداری',
+    s1Desc: 'ارزیابی وضعیت گله، تحلیل شاخص SCC و طراحی پروتکل درمانی فاژپروار متناسب با شرایط فارم شما.',
+    s2Title: 'تست پایلوت در فارم',
+    s2Desc: 'اجرای پایلوت کنترل‌شده برای سنجش اثربخشی و بازگشت سرمایه قبل از استقرار کامل.',
+    s3Title: 'کیت‌های تشخیصی فاژ',
+    s3Desc: 'توسعه و تأمین کیت‌های تشخیص سریع بر پایه باکتریوفاژ برای صنایع غذایی و دامداری.',
+    s4Title: 'آموزش و پشتیبانی فنی',
+    s4Desc: 'آموزش تیم دامداری و پشتیبانی مستمر در طول دوره درمان، پایش و گزارش‌دهی.',
+    howEyebrow: 'فرآیند همکاری',
+    howTitle: 'چگونه با هم کار می‌کنیم',
+    step1: 'ثبت درخواست',
+    step1Desc: 'اطلاعات فارم و نیاز خود را از طریق فرم مشاوره ارسال کنید.',
+    step2: 'ارزیابی تخصصی',
+    step2Desc: 'تیم وتِک وضعیت گله و داده‌های موجود را بررسی می‌کند.',
+    step3: 'پایلوت میدانی',
+    step3Desc: 'در صورت توافق، تست پایلوت فاژپروار در فارم اجرا می‌شود.',
+    step4: 'استقرار و پشتیبانی',
+    step4Desc: 'پروتکل نهایی، آموزش تیم و پشتیبانی مستمر پس از استقرار.',
+    whyEyebrow: 'چرا لیان',
+    whyTitle: 'مزیت همکاری با ما',
+    why1: 'تیم تخصصی زیست‌فناوری و دامپزشکی',
+    why2: 'تمرکز روی نتیجه عملی در فارم، نه فقط آزمایشگاه',
+    why3: 'مسیر شفاف از مشاوره تا پایلوت و استقرار',
+    ctaTitle: 'نیاز به مشاوره دارید؟',
+    ctaDesc: 'درخواست خود را ثبت کنید تا کارشناسان فاژپروار با شما تماس بگیرند.',
+    ctaBtn: 'درخواست مشاوره',
+  },
+  contact: {
+    eyebrow: 'ارتباط با ما',
+    title: 'تماس با لیان نانو زیست',
+    intro: 'پیام خود را ارسال کنید؛ در کوتاه‌ترین زمان پاسخ می‌دهیم.',
+    name: 'نام و نام خانوادگی',
+    email: 'ایمیل',
+    subject: 'موضوع',
+    message: 'پیام',
+    send: 'ارسال پیام',
+    sending: 'در حال ارسال...',
+    success: 'پیام شما با موفقیت ارسال شد.',
+    error: 'خطا در ارسال. لطفاً دوباره تلاش کنید.',
+    infoTitle: 'راه‌های ارتباطی',
+    addressLabel: 'آدرس',
+    address: 'اصفهان، مرکز رشد و فناوری',
+    phoneLabel: 'تلفن',
+    emailLabel: 'ایمیل',
+  },
+  blog: {
+    eyebrow: 'دانش و اخبار',
+    title: 'وبلاگ',
+    intro: 'مقالات و تازه‌های زیست‌فناوری، فاژ و سلامت دام.',
+    empty: 'هنوز مقاله‌ای منتشر نشده است.',
+    readMore: 'ادامه مطلب',
   },
 };
 
@@ -371,6 +607,124 @@ const en: Dictionary = {
     rights: 'Lyan Nano Zist. All rights reserved.',
     madeWith: 'Designed & built with',
   },
+  about: {
+    eyebrow: 'Knowledge-based company',
+    title: 'About',
+    titleHighlight: 'Lyan Nano Zist',
+    intro: 'We combine biotechnology and nanotechnology to design bacteriophage-based diagnostic solutions for the food and livestock industries.',
+    storyEyebrow: 'Our story',
+    storyTitle: 'From idea to practical food-safety solutions',
+    storyP1: 'Lyan Nano Zist is a knowledge-based biotech startup focused on designing next-generation bacteriophage diagnostic kits for food safety and animal health.',
+    storyP2: 'We develop phage-based solutions — including PhageParvar for antibiotic-free mastitis treatment — to improve animal health, milk safety and reduce antimicrobial resistance.',
+    missionTitle: 'Mission',
+    missionText: 'Advance phage-based solutions that improve animal health, milk safety and reduce antimicrobial resistance.',
+    visionTitle: 'Vision',
+    visionText: 'Become the regional reference for phage technology in biological diagnostics and therapy for food and livestock industries.',
+    valuesEyebrow: 'Values',
+    valuesTitle: 'What we stand for',
+    v1Title: 'Scientific innovation',
+    v1Desc: 'Building on the latest advances in biotech and nanotech to create next-generation solutions.',
+    v2Title: 'Precision & reliability',
+    v2Desc: 'Every kit is validated against strict standards to deliver trustworthy results.',
+    v3Title: 'Commitment to health',
+    v3Desc: 'Our goal is safer food and healthier livestock for the communities we serve.',
+    v4Title: 'Sustainability',
+    v4Desc: 'Harnessing the natural power of phages instead of harsh chemical approaches.',
+    ctaTitle: 'Ready to work with us?',
+    ctaDesc: 'Contact us for expert advice or to learn more about our products.',
+    ctaBtn: 'Contact us',
+  },
+  products: {
+    eyebrow: 'Core product of Lyan Nano Zist',
+    title: 'PhageParvar',
+    intro: 'A bacteriophage therapeutic suspension for targeted mastitis treatment — without a drop of antibiotic in milk and without withdrawal time.',
+    stat1: '0 days',
+    stat1Label: 'Milk withdrawal period',
+    stat2: '100%',
+    stat2Label: 'Pathogen-specific targeting',
+    stat3: '+15%',
+    stat3Label: 'Saleable milk volume retained',
+    whatTitle: 'What is PhageParvar?',
+    whatEyebrow: 'Therapeutic suspension',
+    whatP1: 'PhageParvar is a biological solution based on specific bacteriophages designed for mastitis treatment in industrial dairy farms. Unlike broad-spectrum antibiotics, phages only target the disease-causing bacteria and spare beneficial udder flora.',
+    whatP2: 'The key practical benefit for farmers: zero days milk withdrawal — no need to discard milk during treatment; the full yield remains deliverable to the dairy plant.',
+    pilotBtn: 'Request farm pilot',
+    feature1: 'No antibiotic residues in milk',
+    feature2: 'No antimicrobial resistance (AMR)',
+    feature3: 'Rapid SCC reduction',
+    feature4: 'Preserves beneficial quarter flora',
+    feature5: 'Built for industrial dairy farms',
+    compareTitle: 'Quick comparison with antibiotics',
+    phageCol: 'PhageParvar',
+    antiCol: 'Common antibiotics',
+    p1: 'Zero-day withdrawal',
+    p2: 'Pathogen-specific targeting',
+    p3: 'No AMR',
+    p4: 'Rapid SCC drop',
+    a1: '3–7 days milk discard',
+    a2: 'Damages useful flora',
+    a3: 'Creates drug resistance',
+    a4: 'Slow, fluctuating SCC drop',
+    ctaTitle: 'Ready to run a pilot on your farm?',
+    ctaDesc: 'Share your farm details so the PhageParvar team can arrange a pilot test.',
+    ctaBtn: 'Submit consultation request',
+  },
+  services: {
+    eyebrow: 'Specialized services',
+    title: 'What we offer',
+    intro: 'From diagnostics to biological therapy — phage-based solutions for food and livestock industries.',
+    s1Title: 'Dairy farm consulting',
+    s1Desc: 'Herd assessment, SCC analysis and PhageParvar treatment protocols tailored to your farm.',
+    s2Title: 'On-farm pilot testing',
+    s2Desc: 'Controlled pilots to measure efficacy and return on investment before full deployment.',
+    s3Title: 'Phage diagnostic kits',
+    s3Desc: 'Development and supply of rapid phage-based diagnostic kits for food and livestock industries.',
+    s4Title: 'Training & technical support',
+    s4Desc: 'Farm-team training and ongoing support through treatment, monitoring and reporting.',
+    howEyebrow: 'How we work',
+    howTitle: 'Our collaboration process',
+    step1: 'Submit a request',
+    step1Desc: 'Share your farm details and needs through the consultation form.',
+    step2: 'Expert assessment',
+    step2Desc: 'Our vet-tech team reviews herd status and available data.',
+    step3: 'Field pilot',
+    step3Desc: 'If agreed, a PhageParvar pilot is run on your farm.',
+    step4: 'Deploy & support',
+    step4Desc: 'Final protocol, team training and continuous support after deployment.',
+    whyEyebrow: 'Why Lyan',
+    whyTitle: 'Why work with us',
+    why1: 'Specialist biotech and veterinary team',
+    why2: 'Focus on real farm outcomes, not only the lab',
+    why3: 'Clear path from advice to pilot and full deployment',
+    ctaTitle: 'Need advice?',
+    ctaDesc: 'Submit a request and PhageParvar specialists will contact you.',
+    ctaBtn: 'Request consultation',
+  },
+  contact: {
+    eyebrow: 'Get in touch',
+    title: 'Contact Lyan Nano Zist',
+    intro: 'Send us a message; we will respond as soon as possible.',
+    name: 'Full name',
+    email: 'Email',
+    subject: 'Subject',
+    message: 'Message',
+    send: 'Send message',
+    sending: 'Sending...',
+    success: 'Your message was sent successfully.',
+    error: 'Failed to send. Please try again.',
+    infoTitle: 'Contact details',
+    addressLabel: 'Address',
+    address: 'Isfahan, Technology Growth Center',
+    phoneLabel: 'Phone',
+    emailLabel: 'Email',
+  },
+  blog: {
+    eyebrow: 'Knowledge & news',
+    title: 'Blog',
+    intro: 'Articles and updates on biotechnology, phages and animal health.',
+    empty: 'No articles published yet.',
+    readMore: 'Read more',
+  },
 };
 
 const nl: Dictionary = {
@@ -495,6 +849,124 @@ const nl: Dictionary = {
     address: 'Isfahan, Technology Growth Center',
     rights: 'Lyan Nano Zist. Alle rechten voorbehouden.',
     madeWith: 'Ontworpen & gebouwd met',
+  },
+  about: {
+    eyebrow: 'Kennisgedreven bedrijf',
+    title: 'Over',
+    titleHighlight: 'Lyan Nano Zist',
+    intro: 'Wij combineren biotechnologie en nanotechnologie om diagnostische oplossingen op basis van bacteriofagen te ontwikkelen voor de voedings- en veehouderijsector.',
+    storyEyebrow: 'Ons verhaal',
+    storyTitle: 'Van idee tot praktische voedselveiligheidsoplossingen',
+    storyP1: 'Lyan Nano Zist is een kennisgedreven biotech-startup gericht op diagnostische kits van de volgende generatie op basis van bacteriofagen voor voedselveiligheid en diergezondheid.',
+    storyP2: 'We ontwikkelen faagoplossingen — waaronder PhageParvar voor antibioticavrije mastitisbehandeling — om diergezondheid en melkvveiligheid te verbeteren en antimicrobiële resistentie te verminderen.',
+    missionTitle: 'Missie',
+    missionText: 'Faagoplossingen bevorderen die diergezondheid en melkvveiligheid verbeteren en antimicrobiële resistentie verminderen.',
+    visionTitle: 'Visie',
+    visionText: 'De regionale referentie worden voor faagtechnologie in biologische diagnostiek en therapie voor voeding en veehouderij.',
+    valuesEyebrow: 'Waarden',
+    valuesTitle: 'Waar we voor staan',
+    v1Title: 'Wetenschappelijke innovatie',
+    v1Desc: 'Voortbouwen op de nieuwste ontwikkelingen in biotech en nanotech.',
+    v2Title: 'Precisie & betrouwbaarheid',
+    v2Desc: 'Elke kit wordt streng gevalideerd voor betrouwbare resultaten.',
+    v3Title: 'Inzet voor gezondheid',
+    v3Desc: 'Veiliger voedsel en gezondere veestapels voor de samenleving.',
+    v4Title: 'Duurzaamheid',
+    v4Desc: 'De natuurlijke kracht van fagen inzetten in plaats van agressieve chemicaliën.',
+    ctaTitle: 'Klaar om samen te werken?',
+    ctaDesc: 'Neem contact op voor advies of meer informatie over onze producten.',
+    ctaBtn: 'Contact',
+  },
+  products: {
+    eyebrow: 'Kernproduct van Lyan Nano Zist',
+    title: 'PhageParvar',
+    intro: 'Een therapeutische bacteriofaagsuspensie voor gerichte mastitisbehandeling — zonder antibioticum in de melk en zonder wachttijd.',
+    stat1: '0 dagen',
+    stat1Label: 'Melkwachttijd',
+    stat2: '100%',
+    stat2Label: 'Pathogeen-specifieke targeting',
+    stat3: '+15%',
+    stat3Label: 'Behouden verkoopbare melkopbrengst',
+    whatTitle: 'Wat is PhageParvar?',
+    whatEyebrow: 'Therapeutische suspensie',
+    whatP1: 'PhageParvar is een biologische oplossing op basis van specifieke bacteriofagen voor mastitisbehandeling op industriële melkveebedrijven. In tegenstelling tot breedspectrumantibiotica richten fagen zich alleen op ziekteverwekkers en sparen nuttige uierflora.',
+    whatP2: 'Het belangrijkste praktische voordeel: nul dagen melkwachttijd — geen melk dumpen tijdens de behandeling; de volledige opbrengst blijft leverbaar aan de fabriek.',
+    pilotBtn: 'Boerderijpilot aanvragen',
+    feature1: 'Geen antibioticumresiduen in melk',
+    feature2: 'Geen antimicrobiële resistentie (AMR)',
+    feature3: 'Snelle daling van SCC',
+    feature4: 'Behoudt nuttige kwartierflora',
+    feature5: 'Gemaakt voor industriële melkveebedrijven',
+    compareTitle: 'Snelle vergelijking met antibiotica',
+    phageCol: 'PhageParvar',
+    antiCol: 'Gangbare antibiotica',
+    p1: 'Nul dagen wachttijd',
+    p2: 'Pathogeen-specifieke targeting',
+    p3: 'Geen AMR',
+    p4: 'Snelle SCC-daling',
+    a1: '3–7 dagen melk dumpen',
+    a2: 'Schaadt nuttige flora',
+    a3: 'Creëert resistentie',
+    a4: 'Trage, schommelende SCC-daling',
+    ctaTitle: 'Klaar voor een pilot op uw bedrijf?',
+    ctaDesc: 'Deel uw bedrijfsgegevens zodat het PhageParvar-team een pilot kan plannen.',
+    ctaBtn: 'Adviesaanvraag indienen',
+  },
+  services: {
+    eyebrow: 'Gespecialiseerde diensten',
+    title: 'Wat wij bieden',
+    intro: 'Van diagnostiek tot biologische therapie — faagoplossingen voor voeding en veehouderij.',
+    s1Title: 'Advies voor melkveebedrijven',
+    s1Desc: 'Kuddebeoordeling, SCC-analyse en PhageParvar-protocollen op maat van uw bedrijf.',
+    s2Title: 'Pilot op de boerderij',
+    s2Desc: 'Gecontroleerde pilots om effectiviteit en rendement te meten vóór volledige inzet.',
+    s3Title: 'Faag-diagnostische kits',
+    s3Desc: 'Ontwikkeling en levering van snelle faagkits voor de voedings- en veehouderijsector.',
+    s4Title: 'Training & technische support',
+    s4Desc: 'Training van het team en doorlopende ondersteuning tijdens behandeling, monitoring en rapportage.',
+    howEyebrow: 'Hoe wij werken',
+    howTitle: 'Ons samenwerkingsproces',
+    step1: 'Aanvraag indienen',
+    step1Desc: 'Deel uw bedrijfsgegevens via het adviesformulier.',
+    step2: 'Deskundige beoordeling',
+    step2Desc: 'Ons vet-tech-team bekijkt de kuddestatus en beschikbare data.',
+    step3: 'Veldpilot',
+    step3Desc: 'Indien akkoord wordt een PhageParvar-pilot op uw bedrijf uitgevoerd.',
+    step4: 'Uitrol & support',
+    step4Desc: 'Eindprotocol, teamtraining en continue ondersteuning na uitrol.',
+    whyEyebrow: 'Waarom Lyan',
+    whyTitle: 'Waarom met ons werken',
+    why1: 'Gespecialiseerd biotech- en veterinaire team',
+    why2: 'Focus op echte bedrijfsresultaten, niet alleen het lab',
+    why3: 'Duidelijk pad van advies naar pilot en volledige inzet',
+    ctaTitle: 'Advies nodig?',
+    ctaDesc: 'Dien een aanvraag in; specialisten van PhageParvar nemen contact op.',
+    ctaBtn: 'Advies aanvragen',
+  },
+  contact: {
+    eyebrow: 'Neem contact op',
+    title: 'Contact Lyan Nano Zist',
+    intro: 'Stuur ons een bericht; we reageren zo snel mogelijk.',
+    name: 'Volledige naam',
+    email: 'E-mail',
+    subject: 'Onderwerp',
+    message: 'Bericht',
+    send: 'Bericht verzenden',
+    sending: 'Verzenden...',
+    success: 'Uw bericht is succesvol verzonden.',
+    error: 'Verzenden mislukt. Probeer opnieuw.',
+    infoTitle: 'Contactgegevens',
+    addressLabel: 'Adres',
+    address: 'Isfahan, Technology Growth Center',
+    phoneLabel: 'Telefoon',
+    emailLabel: 'E-mail',
+  },
+  blog: {
+    eyebrow: 'Kennis & nieuws',
+    title: 'Blog',
+    intro: 'Artikelen en updates over biotechnologie, fagen en diergezondheid.',
+    empty: 'Nog geen artikelen gepubliceerd.',
+    readMore: 'Lees verder',
   },
 };
 

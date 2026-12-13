@@ -2,9 +2,16 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import ConsultationForm from './components/ConsultationForm';
+import dynamic from 'next/dynamic';
 import { useI18n } from './components/I18nProvider';
 import Reveal from './components/Reveal';
+
+const ConsultationForm = dynamic(() => import('./components/ConsultationForm'), {
+  loading: () => (
+    <div className="h-72 rounded-3xl bg-brand-soft/60 animate-pulse" aria-hidden />
+  ),
+  ssr: false,
+});
 
 export default function Home() {
   const { t } = useI18n();
@@ -27,7 +34,8 @@ export default function Home() {
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
               <div className="lg:col-span-7 space-y-8 text-center lg:text-start order-2 lg:order-1 animate-fade-in-up">
                 <div className="inline-flex items-center gap-2.5 bg-brand-cyan/20 text-brand-gold px-4 py-2 rounded-full text-sm font-bold border border-brand-gold/25 backdrop-blur-sm">
-                  <Image src="/logo.final-1.png" alt="" width={20} height={20} className="w-5 h-5 object-contain logo-on-dark" />
+                  <Image src="/logo.final-1.png" alt="" width={20} height={20} sizes="20px"
+                  className="w-5 h-5 object-contain logo-on-dark" />
                   {h.badge}
                 </div>
 
@@ -234,7 +242,8 @@ export default function Home() {
           <div className="container mx-auto px-6">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 max-w-6xl mx-auto items-start">
               <div className="lg:col-span-5 space-y-6">
-                <Image src="/logo.final-1.png" alt="" width={72} height={72} className="w-16 h-16 sm:w-18 sm:h-18 object-contain" />
+                <Image src="/logo.final-1.png" alt="" width={72} height={72} sizes="72px"
+                  className="w-16 h-16 sm:w-18 sm:h-18 object-contain" />
                 <h2 className="text-3xl md:text-4xl font-black text-brand-dark leading-tight">
                   {h.consultTitle1}
                   <span className="block text-brand-cyan">{h.consultTitle2}</span>
@@ -269,7 +278,8 @@ export default function Home() {
         <section className="bg-brand-dark bg-dark-scientific py-12">
           <div className="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <Image src="/logo.final-1.png" alt="" width={64} height={64} className="w-14 h-14 object-contain logo-on-dark" />
+              <Image src="/logo.final-1.png" alt="" width={64} height={64} sizes="56px"
+                  className="w-14 h-14 object-contain logo-on-dark" />
               <div>
                 <div className="text-white font-black">{h.stripName}</div>
                 <div className="text-white/40 text-xs font-medium">{h.stripMeta}</div>

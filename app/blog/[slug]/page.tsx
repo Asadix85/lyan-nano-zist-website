@@ -1,16 +1,13 @@
-import { supabase } from '@/lib/supabase';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { getPublishedPostBySlug } from '@/lib/posts';
+import SafeImage from '../../components/SafeImage';
+
+export const revalidate = 60;
 
 async function getPost(slug: string) {
-    const { data: post } = await supabase
-        .from('posts')
-        .select('*')
-        .eq('slug', slug)
-        .eq('published', true)
-        .single();
-    return post;
+    return getPublishedPostBySlug(slug);
 }
 
 export async function generateMetadata({
@@ -62,7 +59,7 @@ export default async function PostPage({
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
               </svg>
-                {new Date(post.created_at).toLocaleDateString('fa-IR')}
+                {post.created_at ? new Date(post.created_at).toLocaleDateString('fa-IR') : ''}
             </span>
                         {post.excerpt && (
                             <span className="hidden sm:inline text-white/30">|</span>
@@ -79,21 +76,28 @@ export default async function PostPage({
                 <div className="container mx-auto px-6 max-w-3xl">
                     <article className="bg-brand-soft/30 rounded-3xl border border-brand-cyan/10 p-8 md:p-12">
                         {post.cover_image && (
-                            <img
-                                src={post.cover_image}
-                                alt={post.title}
-                                className="w-full h-auto rounded-2xl mb-10 shadow-md"
-                            />
+                            <div className="relative w-full aspect-[16/9] mb-10 rounded-2xl overflow-hidden shadow-md bg-brand-dark/5">
+                                <SafeImage
+                                    src={post.cover_image}
+                                    alt={post.title}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 768px) 100vw, 768px"
+                                    priority
+                                />
+                            </div>
                         )}
 
                         <div className="prose prose-lg max-w-none text-brand-dark/80 font-medium leading-loose">
-                            {post.content.split('\n').map((paragraph: string, idx: number) =>
-                                paragraph.trim() ? (
-                                    <p key={idx} className="mb-5 last:mb-0">
-                                        {paragraph}
-                                    </p>
-                                ) : null
-                            )}
+                            {(post.content || '')
+                                .split('\n')
+                                .map((paragraph: string, idx: number) =>
+                                    paragraph.trim() ? (
+                                        <p key={idx} className="mb-5 last:mb-0">
+                                            {paragraph}
+                                        </p>
+                                    ) : null
+                                )}
                         </div>
                     </article>
 

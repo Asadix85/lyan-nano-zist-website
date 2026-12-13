@@ -21,6 +21,7 @@ export default function Footer() {
                                 width={72}
                                 height={72}
                                 className="w-16 h-16 object-contain"
+                                sizes="64px"
                             />
                             <div>
                                 <div className="text-xl font-black text-white leading-none">{t.brand.tagline}</div>

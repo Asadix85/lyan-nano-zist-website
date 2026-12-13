@@ -1,15 +1,38 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { supabase } from '@/lib/supabase';
+import { createBrowserClient } from '@/lib/supabase/client';
+import { authFetch } from '@/lib/auth-fetch';
+import type { Message } from '@/lib/types';
+
+type AuthUser = {
+    email?: string | null;
+};
 
 export default function AdminDashboard() {
-    const [messages, setMessages] = useState<any[]>([]);
+    const [messages, setMessages] = useState<Message[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [user, setUser] = useState<any>(null);
+    const [user, setUser] = useState<AuthUser | null>(null);
     const router = useRouter();
+    const supabase = createBrowserClient();
+
+    const fetchMessages = useCallback(async () => {
+        const res = await authFetch('/api/admin/messages');
+        if (res.status === 401) {
+            router.push('/login');
+            return;
+        }
+        const json = (await res.json().catch(() => ({}))) as {
+            ok?: boolean;
+            data?: Message[];
+        };
+        if (json.ok && Array.isArray(json.data)) {
+            setMessages(json.data);
+        }
+        setIsLoading(false);
+    }, [router]);
 
     useEffect(() => {
         const checkUser = async () => {
@@ -36,27 +59,16 @@ export default function AdminDashboard() {
         return () => {
             authListener.subscription.unsubscribe();
         };
-    }, [router]);
-
-    const fetchMessages = async () => {
-        const { data } = await supabase
-            .from('messages')
-            .select('*')
-            .order('created_at', { ascending: false });
-
-        if (data) setMessages(data);
-        setIsLoading(false);
-    };
+    }, [router, fetchMessages, supabase.auth]);
 
     const markAsRead = async (id: number) => {
-        const { error } = await supabase
-            .from('messages')
-            .update({ status: 'read' })
-            .eq('id', id);
-
-        if (!error) {
-            setMessages(
-                messages.map((msg) => (msg.id === id ? { ...msg, status: 'read' } : msg))
+        const res = await authFetch('/api/admin/messages', {
+            method: 'PATCH',
+            body: JSON.stringify({ id, status: 'read' }),
+        });
+        if (res.ok) {
+            setMessages((prev) =>
+                prev.map((msg) => (msg.id === id ? { ...msg, status: 'read' } : msg))
             );
         }
     };

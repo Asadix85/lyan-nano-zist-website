@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { supabase } from '@/lib/supabase';
+
 import Link from 'next/link';
 import { useI18n } from '../components/I18nProvider';
 import { canSubmitForm, isValidEmail, sanitizeText } from '@/lib/security';
@@ -42,25 +42,25 @@ export default function ContactPage() {
 
         setIsLoading(true);
 
-        const { error } = await supabase.from('messages').insert([
-            {
-                name,
-                email,
-                subject,
-                message,
-                status: 'unread',
-            },
-        ]);
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, subject, message }),
+            });
+            const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
 
-        setIsLoading(false);
-
-        if (error) {
+            if (res.ok && data.ok) {
+                setIsSubmitted(true);
+                setFormData({ name: '', email: '', subject: '', message: '' });
+                setTimeout(() => setIsSubmitted(false), 5000);
+            } else {
+                alert(c.error);
+            }
+        } catch {
             alert(c.error);
-            console.error(error);
-        } else {
-            setIsSubmitted(true);
-            setFormData({ name: '', email: '', subject: '', message: '' });
-            setTimeout(() => setIsSubmitted(false), 5000);
+        } finally {
+            setIsLoading(false);
         }
     };
 

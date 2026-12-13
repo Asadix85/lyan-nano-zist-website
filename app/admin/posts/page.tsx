@@ -1,15 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
+import { createBrowserClient } from '@/lib/supabase/client';
+import { authFetch } from '@/lib/auth-fetch';
+import type { Post } from '@/lib/types';
 
 function slugify(text: string) {
     return text
             .trim()
             .toLowerCase()
-            .replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/g, '') // remove Persian for slug base
+            .replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/g, '')
             .replace(/[^a-z0-9\s-]/g, '')
             .replace(/\s+/g, '-')
             .replace(/-+/g, '-')
@@ -18,9 +20,10 @@ function slugify(text: string) {
 }
 
 export default function AdminPosts() {
-    const [posts, setPosts] = useState<any[]>([]);
+    const [posts, setPosts] = useState<Post[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const router = useRouter();
+    const supabase = createBrowserClient();
     const [newPost, setNewPost] = useState({
         title: '',
         slug: '',
@@ -34,6 +37,22 @@ export default function AdminPosts() {
     const [successMsg, setSuccessMsg] = useState('');
     const [errorMsg, setErrorMsg] = useState('');
 
+    const fetchPosts = useCallback(async () => {
+        const res = await authFetch('/api/admin/posts');
+        if (res.status === 401) {
+            router.push('/login');
+            return;
+        }
+        const json = (await res.json().catch(() => ({}))) as {
+            ok?: boolean;
+            data?: Post[];
+        };
+        if (json.ok && Array.isArray(json.data)) {
+            setPosts(json.data);
+        }
+        setIsLoading(false);
+    }, [router]);
+
     useEffect(() => {
         const checkUser = async () => {
             const {
@@ -45,16 +64,7 @@ export default function AdminPosts() {
             }
         };
         checkUser();
-    }, [router]);
-
-    const fetchPosts = async () => {
-        const { data } = await supabase
-            .from('posts')
-            .select('*')
-            .order('created_at', { ascending: false });
-        if (data) setPosts(data);
-        setIsLoading(false);
-    };
+    }, [router, fetchPosts, supabase.auth]);
 
     const handleTitleChange = (title: string) => {
         setNewPost((prev) => ({
@@ -66,6 +76,7 @@ export default function AdminPosts() {
 
     const handleCreate = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (isSubmitting) return;
         setIsSubmitting(true);
         setErrorMsg('');
         setSuccessMsg('');
@@ -79,8 +90,16 @@ export default function AdminPosts() {
             published: newPost.published,
         };
 
-        const { error } = await supabase.from('posts').insert([payload]);
-        if (!error) {
+        const res = await authFetch('/api/admin/posts', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+        });
+        const json = (await res.json().catch(() => ({}))) as {
+            ok?: boolean;
+            error?: string;
+        };
+
+        if (res.ok && json.ok) {
             setNewPost({
                 title: '',
                 slug: '',
@@ -94,22 +113,35 @@ export default function AdminPosts() {
             fetchPosts();
             setTimeout(() => setSuccessMsg(''), 4000);
         } else {
-            setErrorMsg('خطا در ذخیره مقاله. احتمالاً نامک (slug) تکراری است یا فیلدی ناقص است.');
-            console.error(error);
+            setErrorMsg(
+                json.error === 'Slug already exists'
+                    ? 'نامک (slug) تکراری است.'
+                    : 'خطا در ذخیره مقاله. احتمالاً نامک (slug) تکراری است یا فیلدی ناقص است.'
+            );
         }
         setIsSubmitting(false);
     };
 
-    const handleDelete = async (id: number) => {
-        if (confirm('آیا از حذف این مقاله مطمئن هستید؟')) {
-            await supabase.from('posts').delete().eq('id', id);
+    const handleDelete = async (id: number | string) => {
+        if (!confirm('آیا از حذف این مقاله مطمئن هستید؟')) return;
+        const res = await authFetch(`/api/admin/posts?id=${id}`, { method: 'DELETE' });
+        if (res.status === 401) {
+            router.push('/login');
+            return;
+        }
+        if (res.ok) {
             fetchPosts();
+        } else {
+            setErrorMsg('حذف مقاله ناموفق بود. دوباره تلاش کنید.');
         }
     };
 
-    const togglePublished = async (id: number, current: boolean) => {
-        await supabase.from('posts').update({ published: !current }).eq('id', id);
-        fetchPosts();
+    const togglePublished = async (id: number | string, current: boolean) => {
+        const res = await authFetch('/api/admin/posts', {
+            method: 'PATCH',
+            body: JSON.stringify({ id, published: !current }),
+        });
+        if (res.ok) fetchPosts();
     };
 
     if (isLoading) {
@@ -252,6 +284,8 @@ export default function AdminPosts() {
                                                 src={newPost.cover_image}
                                                 alt="پیش‌نمایش کاور"
                                                 className="w-full h-full object-cover"
+                                                loading="lazy"
+                                                decoding="async"
                                                 onError={(e) => {
                                                     (e.target as HTMLImageElement).style.display = 'none';
                                                 }}

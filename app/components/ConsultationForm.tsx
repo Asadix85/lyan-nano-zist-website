@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { supabase } from '@/lib/supabase';
 import { useI18n } from './I18nProvider';
 import {
     canSubmitForm,
@@ -45,6 +44,7 @@ export default function ConsultationForm({ compact = false }: { compact?: boolea
 
     const onSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (loading) return;
         setError('');
 
         // honeypot: ربات‌ها این فیلد را پر می‌کنند
@@ -76,70 +76,39 @@ export default function ConsultationForm({ compact = false }: { compact?: boolea
 
         setLoading(true);
 
-        const payload = {
-            name,
-            phone,
-            farmName,
-            herdSize,
-            city,
-            message,
-            timestamp: new Date().toISOString(),
-            source: 'website-consultation',
-        };
-
-        let sheetOk = false;
-        let supabaseOk = false;
-
-        const scriptUrl = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
-        if (scriptUrl) {
-            try {
-                await fetch(scriptUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                });
-                sheetOk = true;
-            } catch (err) {
-                console.error('Google Sheet error', err);
-            }
-        }
-
         try {
-            const subject = `Consultation | ${farmName || name}`;
-            const messageBody = [
-                `Name: ${name}`,
-                `Phone: ${phone}`,
-                `Farm: ${farmName}`,
-                `Herd: ${herdSize}`,
-                `City: ${city}`,
-                message ? `Message: ${message}` : '',
-            ]
-                .filter(Boolean)
-                .join('\n');
-
-            const { error: sbError } = await supabase.from('messages').insert([
-                {
+            const res = await fetch('/api/consultation', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
                     name,
-                    email: phone,
-                    subject,
-                    message: messageBody,
-                    status: 'unread',
-                },
-            ]);
-            if (!sbError) supabaseOk = true;
-        } catch (err) {
-            console.error('Supabase error', err);
-        }
+                    phone,
+                    farmName,
+                    herdSize,
+                    city,
+                    message,
+                    website: form.website,
+                }),
+            });
 
-        setLoading(false);
+            const data = (await res.json().catch(() => ({}))) as {
+                ok?: boolean;
+                error?: string;
+            };
 
-        if (supabaseOk || sheetOk) {
-            setDone(true);
-            setForm(initial);
-            setTimeout(() => setDone(false), 6000);
-        } else {
+            if (res.ok && data.ok) {
+                setDone(true);
+                setForm(initial);
+                setTimeout(() => setDone(false), 6000);
+            } else if (res.status === 429) {
+                setError(t.form.error);
+            } else {
+                setError(t.form.error);
+            }
+        } catch {
             setError(t.form.error);
+        } finally {
+            setLoading(false);
         }
     };
 

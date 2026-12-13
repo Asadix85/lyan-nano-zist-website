@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
+import { createBrowserClient } from '@/lib/supabase/client';
 import Link from 'next/link';
 
 export default function LoginPage() {
@@ -17,6 +17,7 @@ export default function LoginPage() {
         setIsLoading(true);
         setError('');
 
+        const supabase = createBrowserClient();
         const { error } = await supabase.auth.signInWithPassword({
             email,
             password,

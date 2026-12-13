@@ -19,7 +19,7 @@ export function isValidIranPhone(phone: string): boolean {
   return /^(?:\+98|0)?9\d{9}$/.test(cleaned) || /^\+?[\d\s\-]{8,16}$/.test(cleaned);
 }
 
-/** Rate limit ساده در مرورگر با localStorage */
+/** Rate limit سمت کلاینت — فقط برای UX؛ محدودیت واقعی در API سمت سرور اعمال می‌شود */
 const RATE_KEY = 'lyan-form-rate';
 
 export function canSubmitForm(minIntervalMs = 15000): boolean {

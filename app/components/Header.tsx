@@ -30,6 +30,7 @@ export default function Header() {
                         height={80}
                         className="w-16 h-16 sm:w-20 sm:h-20 object-contain"
                         priority
+                        sizes="80px"
                     />
                     <div className="flex flex-col justify-center leading-none">
             <span className="text-xl sm:text-2xl font-black text-brand-dark group-hover:text-brand-cyan transition-colors">
