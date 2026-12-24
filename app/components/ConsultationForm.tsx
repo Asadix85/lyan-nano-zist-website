@@ -8,12 +8,13 @@ import { canSubmitForm, isValidEmail, isValidPhone, sanitizeText } from '@/lib/s
 type Errors = Partial<Record<'name' | 'email' | 'phone' | 'general', string>>;
 const FIELD_IDS = ['dairy', 'livestock', 'aqua', 'pharma', 'other'];
 const PRODUCT_IDS = ['general', 'parvar', 'track', 'guard', 'other'];
+const INITIAL = { name: '', org: '', email: '', phone: '', field: 'dairy', product: 'general', message: '' };
 
 export default function ConsultationForm() {
     const { t } = useI18n();
     const h = t.home;
     const searchParams = useSearchParams();
-    const [data, setData] = useState({ name: '', org: '', email: '', phone: '', field: 'dairy', product: 'general', message: '' });
+    const [data, setData] = useState(INITIAL);
     const [errors, setErrors] = useState<Errors>({});
     const [loading, setLoading] = useState(false);
     const [code, setCode] = useState<string | null>(null);
@@ -27,6 +28,7 @@ export default function ConsultationForm() {
         setData((d) => ({ ...d, [k]: e.target.value }));
         if (k === 'name' || k === 'email' || k === 'phone') setErrors((prev) => ({ ...prev, [k]: undefined, general: undefined }));
     };
+
     const inputCls = (err?: string) =>
         `w-full px-4 py-3 rounded-xl border-[1.5px] bg-brand-paper focus:bg-white outline-none text-sm font-semibold transition focus:border-brand-cyan focus:ring-4 focus:ring-brand-cyan/10 ${err ? 'border-brand-danger bg-[#fdf3f3]' : 'border-brand-dark/15'}`;
 
@@ -48,13 +50,24 @@ export default function ConsultationForm() {
             const res = await fetch('/api/consultation', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, org: sanitizeText(data.org, 160), email, phone, field: data.field, product: data.product, message: sanitizeText(data.message, 3000) }),
+                body: JSON.stringify({
+                    name,
+                    org: sanitizeText(data.org, 160),
+                    email,
+                    phone,
+                    field: data.field,
+                    product: data.product,
+                    message: sanitizeText(data.message, 3000),
+                }),
             });
             const json = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string };
             if (res.ok && json.ok) setCode(json.code || 'LY-2026-0000');
             else setErrors({ general: h.formErrServer });
-        } catch { setErrors({ general: h.formErrServer }); }
-        finally { setLoading(false); }
+        } catch {
+            setErrors({ general: h.formErrServer });
+        } finally {
+            setLoading(false);
+        }
     };
 
     if (code) {
@@ -70,7 +83,7 @@ export default function ConsultationForm() {
                     <span className="text-[11px] font-extrabold text-brand-muted">{h.formOkCode}</span>
                     <div className="inline-block mt-1 bg-brand-soft border border-dashed border-brand-cyan/40 text-brand-cyan font-black px-5 py-2.5 rounded-xl">{code}</div>
                 </div>
-                <button type="button" onClick={() => { setCode(null); setData({ name: '', org: '', email: '', phone: '', field: 'dairy', product: 'general', message: '' }); }}
+                <button type="button" onClick={() => { setCode(null); setErrors({}); setData(INITIAL); }}
                         className="bg-brand-cyan text-white px-7 py-3 rounded-xl font-extrabold text-sm hover:bg-brand-dark transition">
                     {h.formOkNew}
                 </button>

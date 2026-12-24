@@ -17,7 +17,7 @@ const UI = {
         detectedAt: 'زمان تشخیص', load: 'بار تخمینی', notDetected: 'زیر حد تشخیص',
         posNote: 'سیگنال از آستانه عبور کرد؛ اقدام اصلاحی و تست تأییدی توصیه می‌شود.',
         negNote: 'سیگنال زیر آستانه ماند؛ نمونه با هدفِ انتخابی آلوده نیست.',
-        cta: 'درخواست پایلوت روی نمونهٔ واقعی', hours: 'ساعت', pct: '٪',
+        cta: 'درخواست پایلوت روی نمونهٔ واقعی', hours: 'ساعت',
         samples: ['شیر خام', 'ماست', 'دوغ', 'سواب سطح'], pathogens: ['سالمونلا', 'لیستریا', 'E. coli'],
         reportTitle: 'گزارش شبیه‌سازی تست — PhageParvar™', note: 'شبیه‌سازی آموزشی؛ جایگزین تست آزمایشگاهی نیست.',
     },
@@ -33,27 +33,46 @@ const UI = {
         detectedAt: 'Detection time', load: 'Estimated load', notDetected: 'Below detection limit',
         posNote: 'Signal crossed the threshold; corrective action and confirmatory testing recommended.',
         negNote: 'Signal stayed below threshold; sample is clean for the selected target.',
-        cta: 'Request a pilot on your real sample', hours: 'hrs', pct: '%',
+        cta: 'Request a pilot on your real sample', hours: 'hrs',
         samples: ['Raw milk', 'Yogurt', 'Doogh', 'Surface swab'], pathogens: ['Salmonella', 'Listeria', 'E. coli'],
         reportTitle: 'Assay simulation report — PhageParvar™', note: 'Educational simulation; not a substitute for lab testing.',
     },
 };
+
 const SAMPLE_IDS = ['milk', 'yogurt', 'doogh', 'swab'];
 const PATH_IDS = ['sal', 'lis', 'eco'];
-const PATH_OFFSET: Record<string, number> = { sal: 0, lis: 0.35, eco: -0.25 };
+const PATH_PROFILE: Record<string, { offset: number; load: string }> = {
+    sal: { offset: 0, load: '10³ CFU/mL' },
+    lis: { offset: 0.35, load: '10²–10³ CFU/mL' },
+    eco: { offset: -0.25, load: '10³–10⁴ CFU/mL' },
+};
+
 const N = 121;
 const X = (t: number) => 40 + (t / 6) * 560;
 const Y = (s: number) => 260 - (s / 100) * 220;
 
-function curve(amp: number, t50: number, seed: number) {
+function sigmoidCurve(amp: number, t50: number, seed: number) {
     const pts: number[] = [];
     for (let i = 0; i < N; i++) {
         const t = (i / (N - 1)) * 6;
-        pts.push(Math.max(0, Math.min(100, 4 + amp / (1 + Math.exp(-(t - t50) / 0.42)) + 1.1 * Math.sin(t * 7 + seed))));
+        const val = 4 + amp / (1 + Math.exp(-(t - t50) / 0.42)) + 1.1 * Math.sin(t * 7 + seed);
+        pts.push(Math.max(0, Math.min(100, val)));
     }
     return pts;
 }
-const toPoly = (pts: number[], upTo: number) => pts.slice(0, upTo + 1).map((s, i) => `${X((i / (N - 1)) * 6).toFixed(1)},${Y(s).toFixed(1)}`).join(' ');
+
+function baselineNoise(seed: number) {
+    const pts: number[] = [];
+    for (let i = 0; i < N; i++) {
+        const t = (i / (N - 1)) * 6;
+        const val = 5.5 + 1.2 * Math.sin(t * 4.5 + seed) + 0.5 * Math.cos(t * 11);
+        pts.push(Math.max(1, Math.min(14, val)));
+    }
+    return pts;
+}
+
+const toPoly = (pts: number[], upTo: number) =>
+    pts.slice(0, upTo + 1).map((s, i) => `${X((i / (N - 1)) * 6).toFixed(1)},${Y(s).toFixed(1)}`).join(' ');
 
 export default function AssayDemo() {
     const { locale } = useI18n();
@@ -69,23 +88,41 @@ export default function AssayDemo() {
     const [ghost, setGhost] = useState(false);
     const [t, setT] = useState(0);
     const [running, setRunning] = useState(false);
+    const [reduced, setReduced] = useState(false);
+
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        setReduced(mq.matches);
+        const onChange = () => setReduced(mq.matches);
+        mq.addEventListener('change', onChange);
+        return () => mq.removeEventListener('change', onChange);
+    }, []);
 
     const st = useRef({ t: 0, running: false, speed: 2 });
-    useEffect(() => { st.current.t = t; st.current.running = running; st.current.speed = speed; }, [t, running, speed]);
+    useEffect(() => { st.current = { t, running, speed }; }, [t, running, speed]);
     useEffect(() => { setT(0); setRunning(false); }, [sample, pathogen, scenario, titer, threshold]);
 
-    const t50 = Math.max(1.2, Math.min(4.6, 3.6 - (titer - 6) * 0.55 + PATH_OFFSET[pathogen]));
-    const signalPts = useMemo(() => curve(scenario === 'pos' ? 84 : 6, t50, SAMPLE_IDS.indexOf(sample) + PATH_IDS.indexOf(pathogen)), [scenario, t50, sample, pathogen]);
-    const controlPts = useMemo(() => curve(5, 3.6, 9), []);
+    const profile = PATH_PROFILE[pathogen] ?? PATH_PROFILE.sal;
+    const t50 = Math.max(1.2, Math.min(4.6, 3.6 - (titer - 6) * 0.55 + profile.offset));
+    const signalPts = useMemo(
+        () => (scenario === 'pos'
+            ? sigmoidCurve(84, t50, SAMPLE_IDS.indexOf(sample) + PATH_IDS.indexOf(pathogen))
+            : baselineNoise(SAMPLE_IDS.indexOf(sample) + 2)),
+        [scenario, t50, sample, pathogen]
+    );
+    const controlPts = useMemo(() => baselineNoise(9), []);
     const detection = useMemo(() => {
         for (let i = 0; i < N; i++) if (signalPts[i] >= threshold) return (i / (N - 1)) * 6;
         return null;
     }, [signalPts, threshold]);
 
     useEffect(() => {
-        let raf = 0, last = performance.now();
+        let raf = 0;
+        let last = performance.now();
         const loop = (now: number) => {
-            const dt = Math.min(50, now - last); last = now;
+            const dt = Math.min(50, now - last);
+            last = now;
             const s = st.current;
             if (s.running && !document.hidden) {
                 const next = Math.min(6, s.t + (dt / 1000) * 0.5 * s.speed);
@@ -103,13 +140,13 @@ export default function AssayDemo() {
     const done = t >= 6;
     const positive = detection !== null && t >= detection;
     const stageIdx = t < 1 ? 0 : t < 2.5 ? 1 : t < 4 ? 2 : 3;
-    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const start = () => {
-        if (done) { setT(0); }
+        if (done) setT(0);
         if (reduced) { setT(6); setRunning(false); return; }
         setRunning(true);
     };
+
     const randomize = () => {
         setSample(SAMPLE_IDS[Math.floor(Math.random() * 4)]);
         setPathogen(PATH_IDS[Math.floor(Math.random() * 3)]);
@@ -117,18 +154,27 @@ export default function AssayDemo() {
         setTiter(6 + Math.round(Math.random() * 4) / 2);
         setThreshold(30 + Math.round(Math.random() * 6) * 5);
     };
+
     const download = () => {
         const dir = locale === 'fa' ? 'rtl' : 'ltr';
         const rows = Array.from({ length: 13 }, (_, i) => {
-            const h = i * 0.5; const s = signalPts[Math.round((h / 6) * (N - 1))];
+            const h = i * 0.5;
+            const s = signalPts[Math.round((h / 6) * (N - 1))];
             return `<tr><td>${fmt(h)}</td><td>${fmt(s)}%</td></tr>`;
         }).join('');
-        const html = `<!DOCTYPE html><html lang="${locale}" dir="${dir}"><head><meta charset="UTF-8"><title>${L.reportTitle}</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet"><style>body{font-family:Vazirmatn,sans-serif;background:#f7e8cb;color:#012a2a;max-width:680px;margin:40px auto;padding:24px;line-height:1.8}header{background:#003333;color:#f7e8cb;border-radius:20px;padding:26px;margin-bottom:22px}header small{color:#17e3d4;letter-spacing:.2em;font-weight:700}h1{margin:6px 0 0;font-size:1.3rem}table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:18px}td,th{padding:10px 14px;border-bottom:1px solid #e8f5f5;text-align:start}td:first-child{font-weight:700;color:#007a7a}.r{display:inline-block;font-weight:900;padding:6px 18px;border-radius:99px;margin:8px 0 16px}.pos{background:#d64545;color:#fff}.neg{background:#2fbf71;color:#fff}footer{font-size:.78rem;color:#4a6b6b}</style></head><body><header><small>LYAN NANO ZIST · PHAGEPARVAR™</small><h1>${L.reportTitle}</h1></header><table><tr><td>${L.sample}</td><td>${L.samples[SAMPLE_IDS.indexOf(sample)]}</td></tr><tr><td>${L.pathogen}</td><td>${L.pathogens[PATH_IDS.indexOf(pathogen)]}</td></tr><tr><td>${L.titer}</td><td>10^${fmt(titer)}</td></tr><tr><td>${L.threshold}</td><td>${fmt(threshold)}%</td></tr></table><span class="r ${positive ? 'pos' : 'neg'}">${done ? (positive ? L.posResult : L.negResult) : L.running}</span><table><tr><td>${L.detectedAt}</td><td>${detection !== null && done ? fmt(detection) + ' ' + L.hours : '—'}</td></tr><tr><td>${L.load}</td><td>${done && positive ? '10³ CFU/mL' : L.notDetected}</td></tr></table><table><tr><th>${L.clock}</th><th>${L.signal}</th></tr>${rows}</table><footer>${L.note} — ${new Date().toLocaleDateString(locale === 'fa' ? 'fa-IR' : 'en-US')}</footer></body></html>`;
+        const statusClass = !done ? 'pending' : positive ? 'pos' : 'neg';
+        const statusText = !done ? L.running : positive ? L.posResult : L.negResult;
+        const loadText = done && positive ? `${profile.load} (${L.samples[SAMPLE_IDS.indexOf(sample)]})` : L.notDetected;
+
+        const html = `<!DOCTYPE html><html lang="${locale}" dir="${dir}"><head><meta charset="UTF-8"><title>${L.reportTitle}</title><style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f7e8cb;color:#012a2a;max-width:680px;margin:40px auto;padding:24px;line-height:1.8}header{background:#003333;color:#f7e8cb;border-radius:20px;padding:26px;margin-bottom:22px}header small{color:#17e3d4;letter-spacing:.2em;font-weight:700}h1{margin:6px 0 0;font-size:1.3rem}table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:18px}td,th{padding:10px 14px;border-bottom:1px solid #e8f5f5;text-align:start}td:first-child{font-weight:700;color:#007a7a}.r{display:inline-block;font-weight:900;padding:6px 18px;border-radius:99px;margin:8px 0 16px}.pos{background:#d64545;color:#fff}.neg{background:#2fbf71;color:#fff}.pending{background:#e8a23d;color:#012a2a}footer{font-size:.78rem;color:#4a6b6b}</style></head><body><header><small>LYAN NANO ZIST · PHAGEPARVAR™</small><h1>${L.reportTitle}</h1></header><table><tr><td>${L.sample}</td><td>${L.samples[SAMPLE_IDS.indexOf(sample)]}</td></tr><tr><td>${L.pathogen}</td><td>${L.pathogens[PATH_IDS.indexOf(pathogen)]}</td></tr><tr><td>${L.titer}</td><td>10^${fmt(titer)}</td></tr><tr><td>${L.threshold}</td><td>${fmt(threshold)}%</td></tr></table><span class="r ${statusClass}">${statusText}</span><table><tr><td>${L.detectedAt}</td><td>${detection !== null && done ? `${fmt(detection)} ${L.hours}` : '—'}</td></tr><tr><td>${L.load}</td><td>${loadText}</td></tr></table><table><tr><th>${L.clock}</th><th>${L.signal}</th></tr>${rows}</table><footer>${L.note} — ${new Date().toLocaleDateString(locale === 'fa' ? 'fa-IR' : 'en-US')}</footer></body></html>`;
+        const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+        a.href = url;
         a.download = `phageparvar-assay-${locale === 'fa' ? 'fa' : 'en'}.html`;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
 
     const slider = (label: string, value: number, min: number, max: number, step: number, set: (n: number) => void, display: string) => (
@@ -143,7 +189,6 @@ export default function AssayDemo() {
 
     return (
         <div className="grid lg:grid-cols-12 gap-6 items-start">
-            {/* CONTROL REGION */}
             <div className="lg:col-span-4 bg-white rounded-[2rem] border border-brand-dark/8 shadow-lg p-6 space-y-4 lg:sticky lg:top-24">
                 <div>
                     <label className="block text-xs font-extrabold text-brand-dark mb-1.5">{L.sample}</label>
@@ -172,8 +217,8 @@ export default function AssayDemo() {
                         className={`flex items-center justify-between gap-3 w-full px-4 py-3 rounded-xl border-[1.5px] text-sm font-bold transition ${ghost ? 'border-brand-cyan bg-brand-cyan/10 text-brand-dark' : 'border-brand-dark/15 bg-brand-paper text-brand-muted hover:border-brand-cyan/50'}`}>
                     {L.ghost}
                     <span className={`w-9 h-5 rounded-full relative transition ${ghost ? 'bg-brand-cyan' : 'bg-brand-dark/20'}`}>
-            <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${ghost ? 'start-4' : 'start-0.5'}`} />
-          </span>
+                        <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${ghost ? 'start-4' : 'start-0.5'}`} />
+                    </span>
                 </button>
                 <div className="grid grid-cols-2 gap-2 pt-1">
                     <button type="button" onClick={running ? () => setRunning(false) : start}
@@ -194,13 +239,12 @@ export default function AssayDemo() {
                 </div>
             </div>
 
-            {/* CHART + RESULT */}
             <div className="lg:col-span-8 space-y-5">
                 <div className="bg-brand-deep rounded-[2rem] border border-white/10 shadow-xl overflow-hidden">
                     <div className="flex flex-wrap items-center gap-3 px-6 pt-5">
-            <span className="text-xs font-black text-brand-glow bg-brand-glow/10 border border-brand-glow/25 px-3 py-1.5 rounded-full">
-              {L.clock} {fmt(t)} {L.of} {fmt(6)}
-            </span>
+                        <span className="text-xs font-black text-brand-glow bg-brand-glow/10 border border-brand-glow/25 px-3 py-1.5 rounded-full">
+                            {L.clock} {fmt(t)} {L.of} {fmt(6)}
+                        </span>
                         <span className="text-xs font-bold text-white/60">{L.signal}: <b className="text-brand-gold" dir="ltr">{fmt(cur)}%</b></span>
                         <div className="ms-auto flex flex-wrap gap-3 text-[10px] font-bold text-white/55">
                             <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full bg-brand-gold" />{L.signal}</span>
@@ -263,18 +307,18 @@ export default function AssayDemo() {
                         </div>
                     ) : (
                         <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-              <span className={`inline-flex items-center gap-2 self-start px-5 py-2.5 rounded-full font-black text-sm text-white ${positive ? 'bg-brand-danger' : 'bg-brand-ok'}`}>
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-                  {positive ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M5 13l4 4L19 7" />}
-                </svg>
-                  {positive ? L.posResult : L.negResult}
-              </span>
+                            <span className={`inline-flex items-center gap-2 self-start px-5 py-2.5 rounded-full font-black text-sm text-white ${positive ? 'bg-brand-danger' : 'bg-brand-ok'}`}>
+                                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+                                    {positive ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M5 13l4 4L19 7" />}
+                                </svg>
+                                {positive ? L.posResult : L.negResult}
+                            </span>
                             <div className="flex-1">
                                 <p className="text-sm font-bold text-brand-dark mb-1">{positive ? L.posNote : L.negNote}</p>
                                 <p className="text-xs font-bold text-brand-muted">
                                     {L.detectedAt}: <b dir="ltr">{positive && detection !== null ? `${fmt(detection)} ${L.hours}` : '—'}</b>
                                     <span className="mx-2 text-brand-dark/20">|</span>
-                                    {L.load}: <b dir="ltr">{positive ? '10³ CFU/mL' : L.notDetected}</b>
+                                    {L.load}: <b dir="ltr">{positive ? profile.load : L.notDetected}</b>
                                 </p>
                             </div>
                             <Link href="/?product=parvar#consultation" className="inline-flex items-center justify-center gap-2 bg-brand-dark text-brand-gold px-5 py-3 rounded-xl font-extrabold text-xs hover:bg-brand-cyan hover:text-white transition whitespace-nowrap">

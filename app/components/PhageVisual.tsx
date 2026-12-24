@@ -8,32 +8,47 @@ export default function PhageVisual() {
     const tiltRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const wrap = wrapRef.current, tilt = tiltRef.current;
+        const wrap = wrapRef.current;
+        const tilt = tiltRef.current;
         if (!wrap || !tilt) return;
         if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+        let tx = 0;
+        let ty = 0;
+        let cx = 0;
+        let cy = 0;
+        let raf = 0;
+
         const onMove = (e: PointerEvent) => {
             const r = wrap.getBoundingClientRect();
             ty = ((e.clientX - r.left) / r.width - 0.5) * 13;
             tx = -((e.clientY - r.top) / r.height - 0.5) * 11;
         };
-        const onLeave = () => { tx = 0; ty = 0; };
+        const onLeave = () => {
+            tx = 0;
+            ty = 0;
+        };
         const loop = () => {
-            cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+            cx += (tx - cx) * 0.08;
+            cy += (ty - cy) * 0.08;
             tilt.style.transform = `rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`;
             raf = requestAnimationFrame(loop);
         };
+
         wrap.addEventListener('pointermove', onMove);
         wrap.addEventListener('pointerleave', onLeave);
         raf = requestAnimationFrame(loop);
-        return () => { cancelAnimationFrame(raf); wrap.removeEventListener('pointermove', onMove); wrap.removeEventListener('pointerleave', onLeave); };
+        return () => {
+            cancelAnimationFrame(raf);
+            wrap.removeEventListener('pointermove', onMove);
+            wrap.removeEventListener('pointerleave', onLeave);
+        };
     }, []);
 
     return (
         <div ref={wrapRef} className="relative" style={{ perspective: '950px' }}>
             <div ref={tiltRef} className="relative w-[290px] h-[400px] sm:w-[360px] sm:h-[470px]" style={{ transformStyle: 'preserve-3d' }}>
-                <div className="absolute top-[4%] start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-[88%] aspect-square rounded-[26%] border-2 border-brand-glow/20 animate-spin-slow pointer-events-none" style={{ animationDuration: '60s' }} />
-                <div className="absolute top-[10%] start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-[76%] aspect-square rounded-[24%] border border-brand-gold/20 animate-spin-reverse pointer-events-none" style={{ animationDuration: '46s' }} />
+                <div className="absolute top-[4%] inset-x-0 mx-auto w-[88%] aspect-square rounded-[26%] border-2 border-brand-glow/20 animate-spin-slow pointer-events-none" style={{ animationDuration: '60s' }} />
+                <div className="absolute top-[10%] inset-x-0 mx-auto w-[76%] aspect-square rounded-[24%] border border-brand-gold/20 animate-spin-reverse pointer-events-none" style={{ animationDuration: '46s' }} />
                 <div className="absolute inset-0 animate-float">
                     <svg viewBox="0 0 420 540" role="img" aria-label={t.home.phageName} className="w-full h-full">
                         <defs>
@@ -72,7 +87,7 @@ export default function PhageVisual() {
                 </div>
             </div>
             <div className="text-center mt-2">
-                <b className="block text-[10px] tracking-[0.3em] text-brand-glow/75 font-bold" dir="ltr">BACTERIOPHAGE · T4</b>
+                <b className="block text-[10px] tracking-[0.22em] text-brand-glow/75 font-bold">BACTERIOPHAGE · T4-LIKE SCHEMATIC</b>
                 <span className="text-[11px] text-white/40">{t.home.heroModelNote}</span>
             </div>
         </div>
