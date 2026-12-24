@@ -1,0 +1,211 @@
+﻿PROJECT SOURCE INVENTORY
+========================
+Root: F:\Projects\behphage
+Generated: 12/24/2026 20:12:42
+
+SUMMARY
+-------
+Directories: 32
+Files: 145
+Total Size: 7.23 MB
+
+DIRECTORY STRUCTURE
+-------------------
+[DIR] .idea
+[DIR] .idea\inspectionProfiles
+[DIR] app
+[DIR] app\about
+[DIR] app\admin
+[DIR] app\admin\posts
+[DIR] app\api
+[DIR] app\api\admin
+[DIR] app\api\admin\messages
+[DIR] app\api\admin\posts
+[DIR] app\api\consultation
+[DIR] app\api\contact
+[DIR] app\api\revalidate
+[DIR] app\blog
+[DIR] app\blog\[slug]
+[DIR] app\brand
+[DIR] app\components
+[DIR] app\contact
+[DIR] app\lib
+[DIR] app\lib\i18n
+[DIR] app\lib\supabase
+[DIR] app\login
+[DIR] app\products
+[DIR] app\public
+[DIR] app\services
+[DIR] docs
+[DIR] lib
+[DIR] lib\i18n
+[DIR] lib\supabase
+[DIR] public
+[DIR] public\cow
+[DIR] scripts
+
+SOURCE FILES
+------------
+[FILE] .env.example | 1.12 KB
+[FILE] .gitignore | 0.47 KB
+[FILE] .idea\.gitignore | 0.22 KB
+[FILE] .idea\behphage.iml | 0.27 KB
+[FILE] .idea\inspectionProfiles\Project_Default.xml | 0.25 KB
+[FILE] .idea\modules.xml | 0.26 KB
+[FILE] .idea\vcs.xml | 0.18 KB
+[FILE] .idea\workspace.xml | 8.84 KB
+[FILE] AGENTS.md | 0.66 KB
+[FILE] app\about\layout.tsx | 0.42 KB
+[FILE] app\about\page.tsx | 12.34 KB
+[FILE] app\admin\AdminShell.tsx | 4.3 KB
+[FILE] app\admin\page.tsx | 24.23 KB
+[FILE] app\admin\posts\page.tsx | 29.51 KB
+[FILE] app\admin\ui.tsx | 8.76 KB
+[FILE] app\admin\useSavedViews.ts | 1.1 KB
+[FILE] app\api\admin\messages\route.ts | 2.23 KB
+[FILE] app\api\admin\posts\route.ts | 2.46 KB
+[FILE] app\api\consultation\route.ts | 3.94 KB
+[FILE] app\api\contact\route.ts | 2.18 KB
+[FILE] app\api\revalidate\route.ts | 0.44 KB
+[FILE] app\blog\[slug]\ArticleChrome.tsx | 4.82 KB
+[FILE] app\blog\[slug]\loading.tsx | 1.53 KB
+[FILE] app\blog\[slug]\page.tsx | 9.83 KB
+[FILE] app\blog\BlogClient.tsx | 15.94 KB
+[FILE] app\blog\BlogHero.tsx | 1.78 KB
+[FILE] app\blog\error.tsx | 1.64 KB
+[FILE] app\blog\loading.tsx | 2 KB
+[FILE] app\blog\page.tsx | 2.3 KB
+[FILE] app\brand\page.tsx | 12.98 KB
+[FILE] app\components\Applications.tsx | 9.51 KB
+[FILE] app\components\AssayDemo.tsx | 23.62 KB
+[FILE] app\components\Btn.tsx | 2.2 KB
+[FILE] app\components\ConsultationForm.tsx | 8.58 KB
+[FILE] app\components\CountUp.tsx | 1.5 KB
+[FILE] app\components\CowStage.tsx | 29.09 KB
+[FILE] app\components\DeferredParticles.tsx | 0.84 KB
+[FILE] app\components\FaqAccordion.tsx | 1.82 KB
+[FILE] app\components\Footer.tsx | 5.46 KB
+[FILE] app\components\Header.tsx | 8.06 KB
+[FILE] app\components\I18nProvider.tsx | 1.41 KB
+[FILE] app\components\LabBits.tsx | 20.63 KB
+[FILE] app\components\LanguageSwitcher.tsx | 0.98 KB
+[FILE] app\components\Logo.tsx | 0.42 KB
+[FILE] app\components\LogoMark.tsx | 0.4 KB
+[FILE] app\components\LyticScroll.tsx | 16.14 KB
+[FILE] app\components\LyticSimulator.tsx | 16.97 KB
+[FILE] app\components\MicrobiomeCompare.tsx | 4.96 KB
+[FILE] app\components\PageHero.tsx | 2.08 KB
+[FILE] app\components\ParticleField.tsx | 3.74 KB
+[FILE] app\components\PhageVisual.tsx | 6.49 KB
+[FILE] app\components\Reveal.tsx | 0.8 KB
+[FILE] app\components\SafeImage.tsx | 2.27 KB
+[FILE] app\components\Select.tsx | 6.01 KB
+[FILE] app\components\StudioHero.tsx | 6.38 KB
+[FILE] app\components\WorldBackdrop.tsx | 5.55 KB
+[FILE] app\contact\layout.tsx | 0.41 KB
+[FILE] app\contact\page.tsx | 17.88 KB
+[FILE] app\error.tsx | 1.94 KB
+[FILE] app\favicon.ico | 14.73 KB
+[FILE] app\global-error.tsx | 1.2 KB
+[FILE] app\globals.css | 22.6 KB
+[FILE] app\layout.tsx | 2.14 KB
+[FILE] app\lib\api-response.ts | 0.77 KB
+[FILE] app\lib\auth-fetch.ts | 0.93 KB
+[FILE] app\lib\dedupe.ts | 1.25 KB
+[FILE] app\lib\env.ts | 1.25 KB
+[FILE] app\lib\i18n\dictionaries.ts | 42.32 KB
+[FILE] app\lib\posts.ts | 3.46 KB
+[FILE] app\lib\rate-limit.ts | 2.22 KB
+[FILE] app\lib\security.ts | 0.75 KB
+[FILE] app\lib\supabase.ts | 0.22 KB
+[FILE] app\lib\supabase\client.ts | 1.29 KB
+[FILE] app\lib\supabase\env.ts | 0.98 KB
+[FILE] app\lib\supabase\server.ts | 2.29 KB
+[FILE] app\lib\types.ts | 0.64 KB
+[FILE] app\lib\validation.ts | 1.58 KB
+[FILE] app\login\page.tsx | 5.03 KB
+[FILE] app\not-found.tsx | 2.42 KB
+[FILE] app\page.tsx | 10.15 KB
+[FILE] app\products\layout.tsx | 0.45 KB
+[FILE] app\products\page.tsx | 20.42 KB
+[FILE] app\public\file.svg | 0.38 KB
+[FILE] app\public\globe.svg | 1.01 KB
+[FILE] app\public\logo.final-1.png | 31.37 KB
+[FILE] app\public\logo.final-2.png | 41 KB
+[FILE] app\public\logo.final-3.png | 39.73 KB
+[FILE] app\public\logo.final-4.png | 45.11 KB
+[FILE] app\public\logo.final-5.png | 38.83 KB
+[FILE] app\public\next.svg | 1.34 KB
+[FILE] app\public\robots.txt | 0.1 KB
+[FILE] app\public\sitemap.xml | 0.58 KB
+[FILE] app\public\vercel.svg | 0.12 KB
+[FILE] app\public\window.svg | 0.38 KB
+[FILE] app\services\layout.tsx | 0.48 KB
+[FILE] app\services\page.tsx | 9.43 KB
+[FILE] docs\FINAL_AUDIT_REPORT.md | 4.72 KB
+[FILE] docs\PHASE2_CHANGES.md | 1.4 KB
+[FILE] docs\PHASE3_CHANGES.md | 1.4 KB
+[FILE] docs\RLS_POLICIES.md | 2.58 KB
+[FILE] docs\SECURITY_CHANGES.md | 1.54 KB
+[FILE] eslint.config.mjs | 0.45 KB
+[FILE] GOOGLE_SHEETS_SETUP.md | 1.92 KB
+[FILE] lib\adminAuth.ts | 1.5 KB
+[FILE] lib\api-response.ts | 0.77 KB
+[FILE] lib\auth-fetch.ts | 0.93 KB
+[FILE] lib\blogData.ts | 0.53 KB
+[FILE] lib\dedupe.ts | 1.25 KB
+[FILE] lib\env.ts | 1.25 KB
+[FILE] lib\i18n\defaults.ts | 18.56 KB
+[FILE] lib\i18n\dictionaries.ts | 42.29 KB
+[FILE] lib\logo.ts | 3.51 KB
+[FILE] lib\posts.ts | 3.46 KB
+[FILE] lib\rate-limit.ts | 2.22 KB
+[FILE] lib\security.ts | 0.75 KB
+[FILE] lib\supabase.ts | 0.22 KB
+[FILE] lib\supabase\client.ts | 1.29 KB
+[FILE] lib\supabase\env.ts | 0.98 KB
+[FILE] lib\supabase\server.ts | 2.29 KB
+[FILE] lib\types.ts | 0.64 KB
+[FILE] lib\validation.ts | 1.58 KB
+[FILE] middleware.ts | 1.08 KB
+[FILE] next.config.ts | 2.34 KB
+[FILE] next-env.d.ts | 0.29 KB
+[FILE] package.json | 0.75 KB
+[FILE] package-lock.json | 235.64 KB
+[FILE] postcss.config.mjs | 0.14 KB
+[FILE] project-structure.txt | 4797.92 KB
+[FILE] public\cow\cow.mp4 | 1381.76 KB
+[FILE] public\file.svg | 0.38 KB
+[FILE] public\globe.svg | 1.01 KB
+[FILE] public\logo.final-1.png | 19.12 KB
+[FILE] public\logo.final-2.png | 24.74 KB
+[FILE] public\logo.final-3.png | 32.55 KB
+[FILE] public\logo.final-4.png | 40.26 KB
+[FILE] public\logo.final-5.png | 29.92 KB
+[FILE] public\next.svg | 1.34 KB
+[FILE] public\robots.txt | 0.12 KB
+[FILE] public\sitemap.xml | 0.72 KB
+[FILE] public\vercel.svg | 0.12 KB
+[FILE] public\window.svg | 0.38 KB
+[FILE] README.md | 21.21 KB
+[FILE] scripts\smoke-validation.mjs | 1.69 KB
+[FILE] tailwind.config.ts | 0.83 KB
+[FILE] tsconfig.json | 0.65 KB
+
+FILE TYPES
+----------
+.tsx: 53 files
+.ts: 42 files
+.png: 10 files
+.svg: 10 files
+.md: 8 files
+.xml: 6 files
+.txt: 3 files
+.mjs: 3 files
+.json: 3 files
+.gitignore: 2 files
+.mp4: 1 files
+.iml: 1 files
+.example: 1 files
+.css: 1 files
+.ico: 1 files
