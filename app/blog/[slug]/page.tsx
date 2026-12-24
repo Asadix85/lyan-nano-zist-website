@@ -65,6 +65,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
     return (
         <div className="flex flex-col overflow-hidden">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c'),
+                }}
+            />
             <section className="relative bg-brand-deep text-white overflow-hidden"
                      style={{ backgroundImage: 'radial-gradient(circle at 85% 10%, rgba(0,153,153,.22), transparent 46%), radial-gradient(circle at 8% 90%, rgba(255,204,102,.09), transparent 40%), repeating-linear-gradient(-18deg, transparent 0, transparent 48px, rgba(23,227,212,.03) 48px, rgba(23,227,212,.03) 49px), linear-gradient(180deg,#012a2a,#003333)' }}>
                 <div className="aurora-blob animate-drift w-[360px] h-[360px] -top-24 -start-20 bg-brand-cyan/20" />
