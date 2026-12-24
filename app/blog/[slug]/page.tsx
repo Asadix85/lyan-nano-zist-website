@@ -15,7 +15,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return {
         title: post.title,
         description: post.excerpt || post.title,
-        openGraph: { title: post.title, description: post.excerpt || post.title, type: 'article', images: post.cover_image ? [post.cover_image] : undefined },
+        alternates: { canonical: `/blog/${encodeURIComponent(slug)}` },
+        openGraph: {
+            title: post.title,
+            description: post.excerpt || post.title,
+            url: `/blog/${encodeURIComponent(slug)}`,
+            type: 'article',
+            publishedTime: post.created_at || undefined,
+            images: post.cover_image ? [{ url: post.cover_image, alt: post.title }] : undefined,
+        },
+        twitter: {
+            card: post.cover_image ? 'summary_large_image' : 'summary',
+            title: post.title,
+            description: post.excerpt || post.title,
+            images: post.cover_image ? [post.cover_image] : undefined,
+        },
     };
 }
 
@@ -30,9 +44,33 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     const { posts: more } = await getBlogPage(1);
     const nextReads = more.filter((p) => p.slug !== slug).slice(0, 2);
     const paragraphs = (post.content || '').split('\n').filter((p) => p.trim());
+    const articleJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: post.title,
+        description: post.excerpt || post.title,
+        datePublished: post.created_at || undefined,
+        image: post.cover_image ? [post.cover_image] : undefined,
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `https://lyannanozist.com/blog/${encodeURIComponent(slug)}`,
+        },
+        author: { '@type': 'Organization', name: 'لیان نانو زیست' },
+        publisher: {
+            '@type': 'Organization',
+            name: 'لیان نانو زیست',
+            logo: { '@type': 'ImageObject', url: 'https://lyannanozist.com/logo.final-1.png' },
+        },
+    };
 
     return (
         <div className="flex flex-col overflow-hidden">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c'),
+                }}
+            />
             <section className="relative bg-brand-deep text-white overflow-hidden"
                      style={{ backgroundImage: 'radial-gradient(circle at 85% 10%, rgba(0,153,153,.22), transparent 46%), radial-gradient(circle at 8% 90%, rgba(255,204,102,.09), transparent 40%), repeating-linear-gradient(-18deg, transparent 0, transparent 48px, rgba(23,227,212,.03) 48px, rgba(23,227,212,.03) 49px), linear-gradient(180deg,#012a2a,#003333)' }}>
                 <div className="aurora-blob animate-drift w-[360px] h-[360px] -top-24 -start-20 bg-brand-cyan/20" />

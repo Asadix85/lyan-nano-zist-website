@@ -5,8 +5,15 @@ import BlogHero from './BlogHero';
 import { getBlogPage } from '@/lib/blogData';
 
 export const metadata: Metadata = {
-  title: 'اخبار و مقالات | Blog',
-  description: 'Articles and news from Lyan Nano Zist on biotechnology and bacteriophage diagnostics.',
+  title: 'مقالات و دانش‌نامه زیست‌فناوری',
+  description: 'مقالات تخصصی لیان نانو زیست درباره باکتریوفاژها، تشخیص سریع آلودگی‌های غذایی و لبنی، ایمنی مواد غذایی و زیست‌فناوری.',
+  alternates: { canonical: '/blog' },
+  openGraph: {
+    title: 'مقالات و دانش‌نامه زیست‌فناوری | لیان نانو زیست',
+    description: 'دانش و تازه‌های تخصصی درباره باکتریوفاژ، تشخیص میکروبی و ایمنی صنایع غذایی.',
+    url: '/blog',
+    type: 'website',
+  },
 };
 export const revalidate = 300;
 
