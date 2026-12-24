@@ -15,7 +15,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return {
         title: post.title,
         description: post.excerpt || post.title,
-        openGraph: { title: post.title, description: post.excerpt || post.title, type: 'article', images: post.cover_image ? [post.cover_image] : undefined },
+        alternates: { canonical: `/blog/${encodeURIComponent(slug)}` },
+        openGraph: {
+            title: post.title,
+            description: post.excerpt || post.title,
+            url: `/blog/${encodeURIComponent(slug)}`,
+            type: 'article',
+            publishedTime: post.created_at || undefined,
+            images: post.cover_image ? [{ url: post.cover_image, alt: post.title }] : undefined,
+        },
+        twitter: {
+            card: post.cover_image ? 'summary_large_image' : 'summary',
+            title: post.title,
+            description: post.excerpt || post.title,
+            images: post.cover_image ? [post.cover_image] : undefined,
+        },
     };
 }
 
