@@ -3,6 +3,9 @@ import { listPublishedPostsPaginated, BLOG_PAGE_SIZE } from '@/lib/posts';
 
 const siteUrl = 'https://lyannanozist.com';
 
+// Refresh the sitemap periodically so newly published articles are discoverable.
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const staticRoutes: MetadataRoute.Sitemap = [
         { url: siteUrl, changeFrequency: 'weekly', priority: 1 },
