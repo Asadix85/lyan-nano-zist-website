@@ -72,11 +72,39 @@ export const metadata: Metadata = {
     },
 };
 
+const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'لیان نانو زیست',
+    alternateName: 'Lyan Nano Zist',
+    url: 'https://lyannanozist.com',
+    logo: 'https://lyannanozist.com/logo.final-1.png',
+    email: 'info@lyannanozist.com',
+    telephone: '+983133934567',
+    description: siteDescription,
+    address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'اصفهان',
+        addressCountry: 'IR',
+    },
+    contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+983133934567',
+        email: 'info@lyannanozist.com',
+        contactType: 'customer support',
+        availableLanguage: ['Persian', 'English'],
+    },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="fa" dir="rtl" className={vazir.variable}>
         <body className="font-sans bg-brand-cream text-brand-deep antialiased">
         <I18nProvider>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+            />
             <div className="grain-overlay" aria-hidden />
             <Header />
             <main id="main">{children}</main>
