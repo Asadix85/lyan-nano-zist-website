@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import CowStage from './CowStage';
 
 const T = {
     fa: {
@@ -19,8 +18,12 @@ const T = {
         scroll: 'Scroll to change the space', studio: 'Studio', ghost: 'MEHRI',
     },
 };
+const COPY = {
+    fa: { title: 'تشخیص دقیق برای لبنیات، با کمک باکتریوفاژ', sub: 'از دامداری تا نتیجهٔ قطعی، کمتر از ۶ ساعت.', cta: 'درخواست مشاورهٔ رایگان', kit: 'کیت را ببینید' },
+    en: { title: 'Precise dairy diagnostics, powered by bacteriophages', sub: 'From the barn to a definitive result in under 6 hours.', cta: 'Request a free consultation', kit: 'See the kit' },
+};
+const VIDEO_SRC = '/cow/cow-scrub.mp4';
 const EMAIL = 'info@lyannanozist.com';
-const HREFS = ['#consultation', '#consultation', '#kit', '#lytic'];
 
 function Typewriter({ text, speed = 34, delay = 500 }: { text: string; speed?: number; delay?: number }) {
     const [n, setN] = useState(0);
@@ -45,6 +48,37 @@ export default function StudioHero({ locale }: { locale: 'fa' | 'en' }) {
     const [pillsIn, setPillsIn] = useState(false);
     const copyTimer = useRef(0);
 
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    // جای ماوس (چپ تا راست صفحه) زاویهٔ سرِ گاو را تعیین می‌کند
+    useEffect(() => {
+        let target = 0.5, current = 0.5, raf = 0;
+        let idle = window.matchMedia('(hover: none)').matches
+            && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const onPointer = (e: PointerEvent) => {
+            idle = false;
+            target = Math.min(1, Math.max(0, e.clientX / window.innerWidth));
+        };
+        const tick = () => {
+            const v = videoRef.current;
+            if (idle) target = 0.5 + 0.4 * Math.sin(performance.now() / 1800);
+            current += (target - current) * 0.14;
+            if (v && v.duration && !v.seeking) {
+                const time = current * (v.duration - 0.05);
+                if (Math.abs(v.currentTime - time) > 0.03) v.currentTime = time;
+            }
+            raf = requestAnimationFrame(tick);
+        };
+        window.addEventListener('pointermove', onPointer, { passive: true });
+        window.addEventListener('pointerdown', onPointer, { passive: true });
+        raf = requestAnimationFrame(tick);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('pointermove', onPointer);
+            window.removeEventListener('pointerdown', onPointer);
+        };
+    }, []);
+
     useEffect(() => {
         const t = window.setTimeout(() => setPillsIn(true), 900);
         return () => { window.clearTimeout(t); window.clearTimeout(copyTimer.current); };
@@ -61,54 +95,47 @@ export default function StudioHero({ locale }: { locale: 'fa' | 'en' }) {
         copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
     };
 
+    const C = COPY[locale];
+    const btn = 'inline-flex min-h-12 items-center justify-center rounded-full px-7 text-sm font-extrabold transition-colors';
+
     return (
-        <section id="studio" className="relative min-h-[100svh] overflow-hidden scroll-mt-24 flex flex-col justify-center pt-28 pb-12 lg:block lg:pt-0 lg:pb-0">
-            {/* giant ghost type behind the character */}
-            <div className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-10 text-center" aria-hidden>
-        <span className="ghost-type block text-[clamp(90px,20vw,300px)]"
-              style={{ color: 'color-mix(in srgb, #012a2a calc((1 - var(--lab)) * 100%), #17e3d4)', opacity: 0.07 }}>
-          {L.ghost}
-        </span>
+        <section id="studio" className="relative scroll-mt-24 pt-[72px] text-brand-deep md:min-h-[max(100svh,640px)]">
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-brand-paper from-80% to-transparent" />
+
+            {/* موبایل: گاو بالای متن. دسکتاپ: گاو در نیمهٔ مقابلِ متن */}
+            <div className="relative h-[44svh] min-h-[260px] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:absolute md:bottom-0 md:end-0 md:top-[72px] md:h-auto md:w-[55%]">
+                <video
+                    ref={videoRef}
+                    src={VIDEO_SRC}
+                    muted
+                    playsInline
+                    preload="auto"
+                    aria-hidden
+                    className="h-full w-full object-cover md:ltr:[mask-image:linear-gradient(to_right,transparent,black_25%)] md:rtl:[mask-image:linear-gradient(to_left,transparent,black_25%)]"
+                />
             </div>
 
-            <div className="container mx-auto px-6 lg:px-0 relative z-30 lg:static">
-                <div className="lg:absolute lg:top-[14vh] lg:start-[4vw] lg:w-[clamp(290px,25vw,390px)]" style={{ opacity: 'calc(1 - var(--lab) * 1.25)' }}>
-                    <div className="inline-flex items-center gap-2 mb-5 text-[11px] font-extrabold tracking-[0.24em] uppercase text-brand-deep/55">
-                        <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan" />
-                        {L.studio} · LYAN NANO ZIST
-                    </div>
-
-                    <p className="editorial text-[clamp(15px,2.4vw,20px)] leading-[1.35] text-brand-deep/60 mb-4 select-none" style={{ filter: 'blur(4px)' }} aria-hidden>
-                        {L.blurred}
+            <div className="relative mx-auto flex w-full max-w-[1600px] px-5 pb-14 sm:px-8 md:min-h-[calc(max(100svh,640px)-72px)] md:items-center md:px-12 md:pb-0">
+                <div className="w-full md:w-[46%]">
+                    <h1 className="text-[clamp(28px,3.6vw,54px)] font-black leading-[1.4]">{C.title}</h1>
+                    <p className="mt-3 text-base font-bold text-brand-cyan md:text-xl">{C.sub}</p>
+                    <p className="mt-4 min-h-[5.4em] max-w-lg text-base leading-[1.8] text-brand-muted md:min-h-[3.6em]">
+                        <Typewriter text={L.typed} />
                     </p>
 
-                    <h1 className="text-[clamp(19px,2.6vw,27px)] leading-[1.5] font-black text-brand-deep mb-6 min-h-[4.5em]">
-                        <Typewriter text={L.typed} />
-                    </h1>
-
-                    <div className="flex flex-wrap gap-2"
-                         style={{ opacity: pillsIn ? 1 : 0, transform: pillsIn ? 'none' : 'translateY(10px)', transition: 'opacity .5s ease, transform .5s ease' }}>
-                        {L.pills.map((x, i) => (
-                            <Link key={x} href={HREFS[i]} className={`pill font-bold ${i === 0 ? 'btn-shimmer !text-brand-deep' : i === 3 ? 'pill-ink' : 'pill-light'}`}>{x}</Link>
-                        ))}
-                        <button type="button" onClick={copy} className="pill pill-gold font-bold">
-                            <span>{L.reach} <span className="underline underline-offset-2" dir="ltr">{copied ? L.copied : EMAIL}</span></span>
-                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-                                {copied ? <path d="M5 13l4 4L19 7" /> : <><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></>}
-                            </svg>
-                        </button>
+                    <div className={`mt-6 flex flex-col gap-3 transition duration-500 sm:flex-row ${pillsIn ? 'opacity-100' : 'translate-y-2 opacity-0'}`}>
+                        <Link href="#consultation" className={`${btn} bg-brand-deep text-white hover:bg-brand-cyan`}>{C.cta}</Link>
+                        <Link href="#kit" className={`${btn} border border-brand-deep/30 bg-white/60 hover:bg-white`}>{C.kit}</Link>
                     </div>
 
-                    <div className="mt-8 hidden lg:flex items-center gap-3 text-brand-deep/50">
-                        <span className="text-[11px] font-extrabold tracking-wide">{L.scroll}</span>
-                        <span className="relative w-16 h-[2px] bg-brand-deep/15 overflow-hidden rounded">
-              <span className="absolute inset-y-0 start-0 w-6 bg-brand-cyan rounded" style={{ transform: 'translateX(calc(var(--lab) * 260%))' }} />
-            </span>
+                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold">
+                        <Link href="#lytic" className="py-2 underline underline-offset-4 hover:text-brand-cyan">{L.pills[3]}</Link>
+                        <button type="button" onClick={copy} className="py-2 hover:text-brand-cyan">
+                            {L.reach} <span dir="ltr" className="underline underline-offset-4">{copied ? L.copied : EMAIL}</span>
+                        </button>
                     </div>
                 </div>
             </div>
-
-            <CowStage locale={locale} />
         </section>
     );
 }

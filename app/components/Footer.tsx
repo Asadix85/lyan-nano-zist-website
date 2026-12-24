@@ -7,7 +7,7 @@ export default function Footer() {
     const { t } = useI18n();
     const currentYear = 2026; // ثابت برای جلوگیری از خطای prerender
     return (
-        <footer className="bg-brand-deep text-brand-cream" style={{ backgroundImage: 'radial-gradient(circle at 85% 10%, rgba(0,153,153,.16), transparent 45%)' }}>
+        <footer className="relative z-10 bg-brand-deep text-brand-cream" style={{ backgroundImage: 'radial-gradient(circle at 85% 10%, rgba(0,153,153,.16), transparent 45%)' }}>
             <div className="container mx-auto px-6 py-14">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
                     <div className="space-y-4">
