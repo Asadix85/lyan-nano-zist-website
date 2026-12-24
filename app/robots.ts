@@ -5,7 +5,9 @@ export default function robots(): MetadataRoute.Robots {
         rules: {
             userAgent: '*',
             allow: '/',
-            disallow: ['/admin', '/admin/', '/login', '/api/'],
+            // Keep private pages crawlable so search engines can see their noindex headers.
+            // API endpoints are not useful search results.
+            disallow: ['/api/'],
         },
         sitemap: 'https://lyannanozist.com/sitemap.xml',
         host: 'https://lyannanozist.com',
