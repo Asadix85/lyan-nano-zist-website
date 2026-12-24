@@ -45,7 +45,7 @@ export default function Footer() {
                                 <span>
                   {t.footer.address}
                                     <br />
-                  <a className="text-xs text-brand-glow font-extrabold border-b border-dashed border-brand-glow/40 hover:text-brand-gold transition" href="https://maps.google.com/?q=Isfahan+Science+and+Technology+Town" target="_blank" rel="noopener">{t.footer.map}</a>
+                  <a className="text-xs text-brand-glow font-extrabold border-b border-dashed border-brand-glow/40 hover:text-brand-gold transition" href="https://maps.app.goo.gl/dgkCr74Erc23UYnv8" target="_blank" rel="noopener">{t.footer.map}</a>
                 </span>
                             </li>
                             <li className="flex items-start gap-3">

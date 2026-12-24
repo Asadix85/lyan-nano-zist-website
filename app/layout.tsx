@@ -85,7 +85,9 @@ const organizationJsonLd = {
     description: siteDescription,
     address: {
         '@type': 'PostalAddress',
-        addressLocality: 'اصفهان',
+        streetAddress: 'Plus Code PG98+7G3',
+        addressLocality: 'خمینی‌شهر',
+        addressRegion: 'استان اصفهان',
         addressCountry: 'IR',
     },
     contactPoint: {

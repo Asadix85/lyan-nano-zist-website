@@ -14,7 +14,7 @@ const UI = {
         okTitle: 'پیام شما ثبت شد', okDesc: 'در نخستین فرصت کاری پاسخ می‌دهیم.', okNew: 'ارسال پیام جدید',
         chips: ['درخواست مشاوره', 'همکاری پژوهشی', 'پشتیبانی محصول', 'سایر'],
         hoursT: 'ساعات پاسخ‌گویی', hours: 'شنبه تا چهارشنبه، ۸ تا ۱۷',
-        mapT: 'موقعیت ما', mapNote: 'شهرک علمی و تحقیقاتی اصفهان', mapLink: 'مشاهده در نقشه',
+        mapT: 'موقعیت ما', mapNote: 'خمینی‌شهر، استان اصفهان، کد مکانی PG98+7G3', mapLink: 'مشاهده در نقشه',
         phName: 'مثلاً سارا محمدی', phSubject: 'موضوع پیام…', phMsg: 'پیام خود را بنویسید…',
     },
     en: {
@@ -24,7 +24,7 @@ const UI = {
         okTitle: 'Message registered', okDesc: 'We will reply at the first business opportunity.', okNew: 'Send a new message',
         chips: ['Consultation request', 'Research collaboration', 'Product support', 'Other'],
         hoursT: 'Office hours', hours: 'Sat–Wed, 8:00–17:00',
-        mapT: 'Our location', mapNote: 'Isfahan Science & Technology Town', mapLink: 'Open in maps',
+        mapT: 'Our location', mapNote: 'PG98+7G3, Khomeyni Shahr, Isfahan Province, Iran', mapLink: 'Open in maps',
         phName: 'e.g. Sara Mohammadi', phSubject: 'Message subject…', phMsg: 'Write your message…',
     },
 };
@@ -192,7 +192,7 @@ export default function ContactPage() {
                                 <span className="text-brand-cyan font-bold text-xs tracking-[0.2em] uppercase mb-2 block">{L.mapT}</span>
                                 <h2 className="text-2xl font-black text-brand-dark">{L.mapNote}</h2>
                             </div>
-                            <a href="https://maps.google.com/?q=Isfahan+Science+and+Technology+Town" target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-brand-cyan font-extrabold text-sm hover:text-brand-dark transition">
+                            <a href="https://maps.app.goo.gl/dgkCr74Erc23UYnv8" target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-brand-cyan font-extrabold text-sm hover:text-brand-dark transition">
                                 {L.mapLink}
                                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
                             </a>
@@ -200,7 +200,7 @@ export default function ContactPage() {
                         <div className="rounded-[2rem] overflow-hidden border border-brand-dark/10 shadow-xl ring-4 ring-white">
                             <iframe
                                 title={L.mapT}
-                                src="https://maps.google.com/maps?q=Isfahan%20Science%20and%20Technology%20Town&z=15&output=embed"
+                                src="https://maps.google.com/maps?q=PG98%2B7G3%2C%20Khomeyni%20Shahr%2C%20Isfahan%20Province%2C%20Iran&z=17&output=embed"
                                 className="w-full h-[380px] border-0 block"
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
