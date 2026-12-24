@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     authors: [{ name: 'Lyan Nano Zist' }],
     creator: 'Lyan Nano Zist',
     publisher: 'Lyan Nano Zist',
+    alternates: { canonical: '/' },
     icons: {
         icon: '/logo.final-1.png',
         shortcut: '/logo.final-1.png',
