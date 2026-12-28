@@ -18,7 +18,7 @@ export default function ContactPage() {
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!values.name.trim() || !values.message.trim() || (!values.email.trim() && !/^[0-9+()\\s-]{7,}$/.test(values.email))) {
+    if (!values.name.trim() || !values.message.trim() || !values.email.trim()) {
       setNotice(fa ? 'نام، پیام و راه ارتباطی را وارد کنید.' : 'Please enter your name, message, and a way to contact you.');
       return;
     }
