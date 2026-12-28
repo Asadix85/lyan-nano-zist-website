@@ -4,13 +4,6 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import { I18nProvider } from './components/I18nProvider';
 
-const vazir = Vazirmatn({
-    subsets: ['arabic', 'latin'],
-    weight: ['300', '400', '500', '700', '800', '900'],
-    variable: '--font-vazir',
-    display: 'swap',
-});
-
 const siteName = 'لیان نانو زیست';
 const siteDescription =
     'لیان نانو زیست، شرکت دانش‌بنیان فعال در زیست‌فناوری باکتریوفاژ و توسعه کیت‌های تشخیصی برای ایمنی صنایع غذایی، لبنی و سلامت دام.';
