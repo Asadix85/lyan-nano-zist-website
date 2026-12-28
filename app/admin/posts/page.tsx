@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export const metadata = { title: 'مدیریت مقالات | لیان نانو زیست' };
 
 export default function AdminPostsUnavailable() {
@@ -8,9 +10,9 @@ export default function AdminPostsUnavailable() {
         <p className="mb-7 leading-8 text-brand-muted">
           پنل مدیریت در نسخه فعلی وب‌سایت فعال نیست. برای مدیریت محتوا با مدیر سایت تماس بگیرید.
         </p>
-        <a href="/" className="inline-flex rounded-xl bg-brand-dark px-6 py-3 font-bold text-white transition hover:bg-brand-cyan">
+        <Link href="/" className="inline-flex rounded-xl bg-brand-dark px-6 py-3 font-bold text-white transition hover:bg-brand-cyan">
           بازگشت به صفحه اصلی
-        </a>
+        </Link>
       </section>
     </main>
   );
