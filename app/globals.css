@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Tahoma, Arial, ui-sans-serif, system-ui, sans-serif;
   --color-brand-dark: #003333;
   --color-brand-deep: #012a2a;
   --color-brand-cyan: #009999;
@@ -28,7 +28,7 @@
     --nav-bg: rgba(255, 252, 246, 0.78);
     --nav-ink: #12302c;
     --nav-line: rgba(18, 48, 44, 0.12);
-    --font-display: "Helvetica Neue", Helvetica, Arial, var(--font-vazir), sans-serif;
+    --font-display: "Helvetica Neue", Helvetica, Tahoma, Arial, sans-serif;
   }
   html { scroll-behavior: smooth; scroll-padding-top: 92px; scrollbar-color: #009999 #012a2a; scrollbar-width: thin; }
   body { background: #0d2b2b; color: #012a2a; -webkit-font-smoothing: antialiased; }
