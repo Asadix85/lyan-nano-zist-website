@@ -1,8 +1,16 @@
 import type { Metadata } from 'next';
+import { Vazirmatn } from 'next/font/google';
 import './globals.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { I18nProvider } from './components/I18nProvider';
+
+const vazir = Vazirmatn({
+    subsets: ['arabic', 'latin'],
+    weight: ['300', '400', '500', '700', '800', '900'],
+    variable: '--font-vazir',
+    display: 'swap',
+});
 
 const siteName = 'لیان نانو زیست';
 const siteDescription =
@@ -93,7 +101,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="fa" dir="rtl">
+        <html lang="fa" dir="rtl" className={vazir.variable}>
         <body className="font-sans bg-brand-cream text-brand-deep antialiased">
         <I18nProvider>
             <script
