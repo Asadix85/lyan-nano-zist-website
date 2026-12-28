@@ -16,7 +16,7 @@ const siteDescription =
     'لیان نانو زیست، شرکت دانش‌بنیان فعال در زیست‌فناوری باکتریوفاژ و توسعه کیت‌های تشخیصی برای ایمنی صنایع غذایی، لبنی و سلامت دام.';
 
 export const metadata: Metadata = {
-    metadataBase: new URL('https://lyannanozist.com'),
+    metadataBase: new URL('https://lyannanozist.ir'),
     applicationName: siteName,
     title: {
         default: 'لیان نانو زیست | کیت‌های تشخیصی باکتریوفاژ و زیست‌فناوری',
@@ -77,8 +77,8 @@ const organizationJsonLd = {
     '@type': 'Organization',
     name: 'لیان نانو زیست',
     alternateName: 'Lyan Nano Zist',
-    url: 'https://lyannanozist.com',
-    logo: 'https://lyannanozist.com/logo.final-1.png',
+    url: 'https://lyannanozist.ir',
+    logo: 'https://lyannanozist.ir/logo.final-1.png',
     email: 'info@lyannanozist.com',
     telephone: '+983133934567',
     description: siteDescription,
