@@ -61,7 +61,7 @@ export default function Footer() {
                 </div>
                 <div className="border-t border-white/10 pt-7 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-brand-cream/45 font-medium">
                     <p>© {currentYear} {t.footer.rights}</p>
-                    <p className="flex items-center gap-1.5">{t.footer.madeWith}<span className="text-brand-gold">♥</span>{t.footer.inIran}</p>
+                    <a href="https://github.com/Asadix85" target="_blank" rel="noopener noreferrer" className="font-extrabold tracking-wider text-brand-cream/55 hover:text-brand-glow transition-colors duration-200">ASADIX</a>
                 </div>
             </div>
         </footer>
