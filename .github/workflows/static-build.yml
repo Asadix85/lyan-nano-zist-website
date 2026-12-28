@@ -33,5 +33,6 @@ jobs:
         with:
           name: lyannanozist-static-site
           path: out/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
