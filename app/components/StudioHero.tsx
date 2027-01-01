@@ -168,8 +168,8 @@ export default function StudioHero({ locale }: { locale: 'fa' | 'en' }) {
                 className="pointer-events-none absolute -top-24 end-[8%] h-[420px] w-[420px] rounded-full bg-brand-gold/25 blur-[90px]"
             />
 
-            {/* بخش ویدیوی مِهری */}
-            <div className="relative h-[44svh] min-h-[280px] md:absolute md:bottom-0 md:end-0 md:top-[76px] md:h-auto md:w-[54%]">
+            {/* نسخهٔ دسکتاپ: ویدیوی تعاملی مِهری */}
+            <div className="hidden md:block md:absolute md:bottom-0 md:end-0 md:top-[76px] md:h-auto md:w-[54%]">
                 <video
                     ref={videoRef}
                     src={VIDEO_SRC}
@@ -190,14 +190,27 @@ export default function StudioHero({ locale }: { locale: 'fa' | 'en' }) {
             </div>
 
             {/* محتوای متنی */}
-            <div className="relative mx-auto flex w-full max-w-[1560px] px-5 pb-16 sm:px-8 md:min-h-[calc(max(100svh,680px)-76px)] md:items-center md:px-12 md:pb-12">
+            <div className="relative mx-auto flex w-full max-w-[1560px] px-5 pb-12 pt-8 sm:px-8 md:min-h-[calc(max(100svh,680px)-76px)] md:items-center md:px-12 md:pb-12 md:pt-0">
                 <div className="w-full md:w-[49%]">
+                    {/* هویت بصری مستقل موبایل؛ بدون ویدیو و بدون وابستگی به hover */}
+                    <div className="md:hidden mb-7 flex items-center gap-4 rounded-[1.75rem] border border-brand-deep/10 bg-white/65 p-4 shadow-[0_18px_45px_-30px_rgba(1,42,42,.4)] backdrop-blur-xl">
+                        <div className="relative grid h-[76px] w-[76px] shrink-0 place-items-center overflow-hidden rounded-2xl bg-brand-deep/[0.04]">
+                            <span className="absolute h-14 w-14 rounded-full border border-brand-cyan/20" />
+                            <span className="absolute h-10 w-10 rounded-full border border-brand-golddeep/35" />
+                            <span className="relative h-12 w-12"><img src="/logo.final-1.png" alt="" width={337} height={337} className="h-full w-full object-contain" /></span>
+                        </div>
+                        <div className="min-w-0">
+                            <span className="block text-[10px] font-black tracking-[.16em] text-brand-cyan">LYAN NANO ZIST</span>
+                            <strong className="mt-1 block text-base font-black text-brand-deep">زیست‌فناوری باکتریوفاژ</strong>
+                            <span className="mt-1 block text-xs font-semibold text-brand-muted">راهکارهای تشخیصی و زیست‌کنترل</span>
+                        </div>
+                    </div>
                     <div className="inline-flex items-center gap-2 rounded-full border border-brand-cyan/25 bg-white/70 px-3.5 py-1.5 text-[11px] font-extrabold text-brand-cyan backdrop-blur-sm mb-5 shadow-sm">
                         <span className="h-1.5 w-1.5 rounded-full bg-brand-golddeep" />
                         {L.eyebrow}
                     </div>
 
-                    <h1 className="text-[clamp(30px,3.8vw,56px)] font-black leading-[1.3] tracking-tight text-brand-deep">
+                    <h1 className="text-[clamp(30px,8.2vw,56px)] md:text-[clamp(30px,3.8vw,56px)] font-black leading-[1.35] md:leading-[1.3] tracking-tight text-brand-deep">
                         {C.titleA}
                         <span className="block text-brand-cyan">{C.titleB}</span>
                     </h1>
@@ -206,7 +219,7 @@ export default function StudioHero({ locale }: { locale: 'fa' | 'en' }) {
                         {C.sub}
                     </p>
 
-                    <p className="mt-4 min-h-[4.8em] max-w-lg text-[15px] leading-[1.85] text-brand-muted md:min-h-[3.6em]">
+                    <p className="mt-4 min-h-[4.8em] max-w-lg text-sm leading-[1.95] text-brand-muted md:text-[15px] md:leading-[1.85] md:min-h-[3.6em]">
                         <Typewriter text={L.typed} />
                     </p>
 
@@ -229,7 +242,7 @@ export default function StudioHero({ locale }: { locale: 'fa' | 'en' }) {
                         </Link>
                     </div>
 
-                    <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-brand-deep/10 pt-5 text-xs font-bold text-brand-muted sm:text-sm">
+                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-brand-deep/10 pt-5 text-xs font-bold text-brand-muted sm:text-sm">
                         <Link
                             href="#lytic"
                             className="inline-flex items-center gap-1.5 text-brand-deep underline underline-offset-4 transition hover:text-brand-cyan"
