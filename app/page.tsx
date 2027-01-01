@@ -114,13 +114,13 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="marquee relative border-y border-white/10 bg-brand-deep/40 backdrop-blur-md overflow-hidden py-4" aria-hidden>
+        <div className="marquee relative border-y border-brand-dark/10 bg-brand-dark text-white overflow-hidden py-4" aria-hidden>
           <div className="marquee-track">
             {[0, 1].map((half) => <div key={half} className="flex items-center shrink-0" aria-hidden={half === 1}>{L.marquee.map((x) => <span key={x} className="flex items-center gap-6 px-6 text-[13px] font-bold text-brand-cream/65 whitespace-nowrap">{x}<i className="w-2 h-2 bg-brand-gold rotate-45 rounded-[2px] opacity-70" /></span>)}</div>)}
           </div>
         </div>
 
-        <section id="kit" className="py-14 md:py-24 scroll-mt-24">
+        <section id="kit" className="bg-brand-paper text-brand-deep py-14 md:py-24 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6">
             <div className="mb-6 text-center md:hidden"><span className="lab-eyebrow justify-center">{L.mobileProduct}</span><p className="mt-2 text-sm text-white/55">{L.mobileProductLead}</p></div>
             <Reveal><KitPanel locale={loc} /></Reveal>
@@ -129,7 +129,7 @@ export default function Home() {
 
         {/* Desktop keeps the immersive scroll-driven visualization. Mobile gets a readable step sequence. */}
         <div className="hidden md:block"><LyticScroll locale={loc} /></div>
-        <section id="lytic" className="md:hidden scroll-mt-24 px-4 py-14 bg-[#012e2e]/55">
+        <section id="lytic" className="md:hidden scroll-mt-24 px-4 py-14 bg-brand-dark text-white">
           <div className="mx-auto max-w-xl">
             <div className="text-center mb-7"><span className="lab-eyebrow justify-center">{loc === 'fa' ? 'فناوری اختصاصی' : 'Proprietary technology'}</span><h2 className="mt-3 text-2xl font-black text-white">{L.mobileCycle}</h2><p className="mt-2 text-sm text-white/55">{L.mobileCycleLead}</p></div>
             <ol className="relative space-y-3 before:absolute before:inset-y-5 before:start-[19px] before:w-px before:bg-gradient-to-b before:from-brand-glow/70 before:to-brand-gold/30">
@@ -143,18 +143,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-14 md:py-24">
+        <section className="bg-brand-cream text-brand-deep py-14 md:py-24">
           <div className="container mx-auto px-4 md:px-6"><Reveal><Microbiome locale={loc} /></Reveal></div>
         </section>
 
-        <section id="industries" className="py-14 md:py-24 scroll-mt-24">
+        <section id="industries" className="bg-brand-soft text-brand-deep py-14 md:py-24 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6">
             <div className="mb-6 text-center md:hidden"><h2 className="text-2xl font-black text-white">{L.mobileIndustries}</h2></div>
             <Reveal><Industries locale={loc} /></Reveal>
           </div>
         </section>
 
-        <section id="consultation" className="py-14 md:py-24 scroll-mt-24">
+        <section id="consultation" className="bg-brand-cream text-brand-deep py-14 md:py-24 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid lg:grid-cols-12 gap-8 md:gap-10 max-w-6xl mx-auto items-start">
               <Reveal className="lg:col-span-5 space-y-5 md:space-y-6">
@@ -176,7 +176,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-14 md:py-24"><div className="container mx-auto px-4 md:px-6"><Reveal><Faq locale={loc} /></Reveal></div></section>
+        <section className="bg-brand-paper text-brand-deep py-14 md:py-24"><div className="container mx-auto px-4 md:px-6"><Reveal><Faq locale={loc} /></Reveal></div></section>
 
         <section className="py-10 md:py-12 border-t border-white/10 bg-brand-deep/50 backdrop-blur-md">
           <div className="container mx-auto px-4 md:px-6 flex flex-col sm:flex-row items-center justify-between gap-5 md:gap-6">
