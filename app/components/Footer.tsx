@@ -12,7 +12,7 @@ export default function Footer() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
                     <div className="space-y-4">
                         <div className="flex items-center gap-3">
-                            <LogoMark className="w-13 h-13 w-[52px] h-[52px]" />
+                            <LogoMark variant="light" className="w-13 h-13 w-[52px] h-[52px]" />
                             <div>
                                 <div className="text-lg font-black text-white leading-tight">{t.brand.name}</div>
                                 <div className="text-[9px] text-brand-glow font-extrabold tracking-[0.2em] mt-0.5">LYAN NANO ZIST</div>
