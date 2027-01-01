@@ -243,3 +243,23 @@
     -webkit-backdrop-filter: blur(8px);
   }
 }
+
+/* Homepage mobile composition */
+@media (max-width: 767px) {
+  #studio { padding-top: 72px; }
+  #studio > div[aria-hidden] { pointer-events: none; }
+  #studio .btn-shimmer,
+  #studio a[href="#kit"] { width: 100%; min-height: 52px; }
+  #studio h1 { max-width: 18ch; }
+  #threshold { min-height: 68svh; padding-block: 4.5rem; }
+  #threshold h2 { font-size: clamp(1.8rem, 7vw, 2.35rem); }
+  #kit, #industries, #consultation { padding-block: 4.25rem; }
+  #lytic { height: auto !important; padding-block: 4rem; }
+  #lytic > .sticky { position: relative; top: auto; height: auto; display: block; }
+  #lytic .container { padding-inline: 1.1rem; }
+  #lytic .grid { gap: 1rem; }
+  #lytic .glass-dark { border-radius: 1.25rem; }
+  #lytic svg { max-height: 42svh; }
+  .marquee { padding-block: .8rem; }
+  .marquee-track { animation-duration: 48s; }
+}
