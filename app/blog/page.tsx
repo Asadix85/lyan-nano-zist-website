@@ -1,65 +1,19 @@
-import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import BlogClient from './BlogClient';
-import BlogHero from './BlogHero';
-import { getBlogPage } from '@/lib/blogData';
+import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'مقالات و دانش‌نامه زیست‌فناوری',
-  description: 'مقالات تخصصی لیان نانو زیست درباره باکتریوفاژها، تشخیص سریع آلودگی‌های غذایی و لبنی، ایمنی مواد غذایی و زیست‌فناوری.',
-  alternates: { canonical: '/blog' },
-  openGraph: {
-    title: 'مقالات و دانش‌نامه زیست‌فناوری | لیان نانو زیست',
-    description: 'دانش و تازه‌های تخصصی درباره باکتریوفاژ، تشخیص میکروبی و ایمنی صنایع غذایی.',
-    url: '/blog',
-    type: 'website',
-  },
+export const metadata = {
+  title: 'بلاگ | لیان نانو زیست',
+  description: 'بخش مقالات لیان نانو زیست به‌زودی در دسترس خواهد بود.',
 };
-export const revalidate = 300;
 
-type Props = { searchParams: Promise<{ page?: string }> };
-
-function ListSkeleton() {
+export default function BlogPage() {
   return (
-      <div className="bg-white" aria-hidden>
-        <div className="sticky top-[72px] z-30 bg-brand-cream/90 border-b border-brand-dark/10">
-          <div className="container mx-auto px-6 py-3.5 flex gap-3">
-            <div className="h-11 flex-1 max-w-md rounded-xl bg-white animate-pulse" />
-            <div className="h-11 w-40 rounded-xl bg-white animate-pulse" />
-            <div className="h-11 w-24 rounded-xl bg-white animate-pulse" />
-          </div>
-        </div>
-        <div className="container mx-auto px-6 py-12 lg:py-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="rounded-3xl border border-brand-dark/5 overflow-hidden shadow-sm">
-                <div className="h-48 bg-brand-soft animate-pulse" />
-                <div className="p-6 space-y-3">
-                  <div className="h-5 w-3/4 rounded-lg bg-brand-soft animate-pulse" />
-                  <div className="h-4 w-full rounded-lg bg-brand-soft/70 animate-pulse" />
-                  <div className="h-4 w-2/3 rounded-lg bg-brand-soft/70 animate-pulse" />
-                </div>
-              </div>
-          ))}
-        </div>
+    <section className="min-h-[65vh] flex items-center justify-center bg-brand-cream px-6 py-24">
+      <div className="max-w-xl text-center">
+        <p className="text-sm font-bold text-brand-cyan mb-3">LYAN NANO ZIST</p>
+        <h1 className="text-3xl font-black text-brand-deep mb-4">بلاگ به‌زودی منتشر می‌شود</h1>
+        <p className="text-brand-muted leading-8 mb-8">در حال آماده‌سازی مطالب تخصصی زیست‌فناوری و ایمنی صنایع غذایی هستیم.</p>
+        <Link href="/" className="inline-flex rounded-xl bg-brand-deep text-white px-6 py-3 font-bold">بازگشت به صفحه اصلی</Link>
       </div>
-  );
-}
-
-async function PostList({ page }: { page: number }) {
-  const { posts, totalPages, page: current } = await getBlogPage(page);
-  return <BlogClient posts={posts} page={current} totalPages={totalPages || 1} />;
-}
-
-export default async function BlogPage({ searchParams }: Props) {
-  const params = await searchParams;
-  const raw = Number(params?.page);
-  const page = Number.isFinite(raw) && raw >= 1 ? Math.floor(raw) : 1;
-  return (
-      <div className="flex flex-col overflow-hidden">
-        <BlogHero />
-        <Suspense fallback={<ListSkeleton />}>
-          <PostList page={page} />
-        </Suspense>
-      </div>
+    </section>
   );
 }
