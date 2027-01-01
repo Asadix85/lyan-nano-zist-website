@@ -120,7 +120,7 @@ export default function Home() {
           </div>
         </div>
 
-        <section id="kit" className="bg-brand-paper text-brand-deep py-14 md:py-24 scroll-mt-24">
+        <section id="kit" className="band-light bg-brand-paper text-brand-deep py-14 md:py-24 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6">
             <div className="mb-6 text-center md:hidden"><span className="lab-eyebrow justify-center">{L.mobileProduct}</span><p className="mt-2 text-sm text-white/55">{L.mobileProductLead}</p></div>
             <Reveal><KitPanel locale={loc} /></Reveal>
@@ -143,18 +143,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-brand-cream text-brand-deep py-14 md:py-24">
+        <section className="band-light bg-brand-cream text-brand-deep py-14 md:py-24">
           <div className="container mx-auto px-4 md:px-6"><Reveal><Microbiome locale={loc} /></Reveal></div>
         </section>
 
-        <section id="industries" className="bg-brand-soft text-brand-deep py-14 md:py-24 scroll-mt-24">
+        <section id="industries" className="band-light bg-brand-soft text-brand-deep py-14 md:py-24 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6">
-            <div className="mb-6 text-center md:hidden"><h2 className="text-2xl font-black text-white">{L.mobileIndustries}</h2></div>
+            <div className="mb-6 text-center md:hidden"><h2 className="text-2xl font-black text-brand-deep">{L.mobileIndustries}</h2></div>
             <Reveal><Industries locale={loc} /></Reveal>
           </div>
         </section>
 
-        <section id="consultation" className="bg-brand-cream text-brand-deep py-14 md:py-24 scroll-mt-24">
+        <section id="consultation" className="band-light bg-brand-cream text-brand-deep py-14 md:py-24 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid lg:grid-cols-12 gap-8 md:gap-10 max-w-6xl mx-auto items-start">
               <Reveal className="lg:col-span-5 space-y-5 md:space-y-6">
@@ -176,7 +176,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-brand-paper text-brand-deep py-14 md:py-24"><div className="container mx-auto px-4 md:px-6"><Reveal><Faq locale={loc} /></Reveal></div></section>
+        <section className="band-light bg-brand-paper text-brand-deep py-14 md:py-24"><div className="container mx-auto px-4 md:px-6"><Reveal><Faq locale={loc} /></Reveal></div></section>
 
         <section className="py-10 md:py-12 border-t border-white/10 bg-brand-deep/50 backdrop-blur-md">
           <div className="container mx-auto px-4 md:px-6 flex flex-col sm:flex-row items-center justify-between gap-5 md:gap-6">
