@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-vazir), Tahoma, Arial, ui-sans-serif, system-ui, sans-serif;
   --color-brand-dark: #003333;
   --color-brand-deep: #012a2a;
   --color-brand-cyan: #009999;
@@ -28,7 +28,7 @@
     --nav-bg: rgba(255, 252, 246, 0.78);
     --nav-ink: #12302c;
     --nav-line: rgba(18, 48, 44, 0.12);
-    --font-display: "Helvetica Neue", Helvetica, Arial, var(--font-vazir), sans-serif;
+    --font-display: var(--font-vazir), "Helvetica Neue", Helvetica, Tahoma, Arial, sans-serif;
   }
   html { scroll-behavior: smooth; scroll-padding-top: 92px; scrollbar-color: #009999 #012a2a; scrollbar-width: thin; }
   body { background: #0d2b2b; color: #012a2a; -webkit-font-smoothing: antialiased; }
@@ -242,4 +242,24 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }
+}
+
+/* Homepage mobile composition */
+@media (max-width: 767px) {
+  #studio { padding-top: 72px; }
+  #studio > div[aria-hidden] { pointer-events: none; }
+  #studio .btn-shimmer,
+  #studio a[href="#kit"] { width: 100%; min-height: 52px; }
+  #studio h1 { max-width: 18ch; }
+  #threshold { min-height: 68svh; padding-block: 4.5rem; }
+  #threshold h2 { font-size: clamp(1.8rem, 7vw, 2.35rem); }
+  #kit, #industries, #consultation { padding-block: 4.25rem; }
+  #lytic { height: auto !important; padding-block: 4rem; }
+  #lytic > .sticky { position: relative; top: auto; height: auto; display: block; }
+  #lytic .container { padding-inline: 1.1rem; }
+  #lytic .grid { gap: 1rem; }
+  #lytic .glass-dark { border-radius: 1.25rem; }
+  #lytic svg { max-height: 42svh; }
+  .marquee { padding-block: .8rem; }
+  .marquee-track { animation-duration: 48s; }
 }
