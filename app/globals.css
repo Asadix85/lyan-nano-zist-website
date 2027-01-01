@@ -263,3 +263,49 @@
   .marquee { padding-block: .8rem; }
   .marquee-track { animation-duration: 48s; }
 }
+
+
+/* Readable typography and controls on alternating cream homepage bands */
+.band-light {
+  color: #12302c;
+}
+.band-light .text-white,
+.band-light [class*="text-white/"] {
+  color: #24423d !important;
+}
+.band-light .lab-eyebrow {
+  color: #007b78;
+}
+.band-light .text-brand-glow {
+  color: #007b78 !important;
+}
+.band-light .text-brand-gold {
+  color: #94620a !important;
+}
+.band-light .glass-dark {
+  color: #24423d;
+  background: rgba(255,255,255,.88);
+  border-color: rgba(18,48,44,.13);
+  box-shadow: 0 18px 42px -30px rgba(1,42,42,.32);
+}
+.band-light .glass-dark :is(h1,h2,h3,h4,p,span,small,b,strong,li,button) {
+  color: inherit;
+}
+.band-light .glass-dark .text-brand-gold { color: #94620a !important; }
+.band-light .glass-dark .text-brand-glow { color: #007b78 !important; }
+.band-light .border-white\/10,
+.band-light .border-white\/12,
+.band-light .border-white\/15,
+.band-light .border-white\/25 {
+  border-color: rgba(18,48,44,.16) !important;
+}
+.band-light .bg-white\/5,
+.band-light .bg-white\/\[\.045\],
+.band-light .bg-white\/\[\.07\] {
+  background-color: rgba(18,48,44,.045) !important;
+}
+.band-light .btn-shimmer { color: #012a2a !important; }
+.band-light .btn-neon {
+  color: #007b78;
+  border-color: rgba(0,123,120,.5);
+}
