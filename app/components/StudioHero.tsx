@@ -86,37 +86,46 @@ export default function StudioHero({ locale }: { locale: 'fa' | 'en' }) {
     const videoRef = useRef<HTMLVideoElement>(null);
 
     useEffect(() => {
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!finePointer.matches || reducedMotion.matches) return;
+
         let target = 0.5;
         let current = 0.5;
         let raf = 0;
-        let idle =
-            window.matchMedia('(hover: none)').matches &&
-            !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let active = !document.hidden;
 
-        const onPointer = (e: PointerEvent) => {
-            idle = false;
-            target = Math.min(1, Math.max(0, e.clientX / window.innerWidth));
+        const onPointer = (event: PointerEvent) => {
+            target = Math.min(1, Math.max(0, event.clientX / window.innerWidth));
         };
-
+        const onVisibility = () => {
+            active = !document.hidden;
+            if (active && !raf) raf = requestAnimationFrame(tick);
+            if (!active && raf) {
+                cancelAnimationFrame(raf);
+                raf = 0;
+            }
+        };
         const tick = () => {
-            const v = videoRef.current;
-            if (idle) target = 0.5 + 0.4 * Math.sin(performance.now() / 1800);
+            raf = 0;
+            if (!active) return;
+            const video = videoRef.current;
             current += (target - current) * 0.14;
-            if (v && v.duration && !v.seeking) {
-                const time = current * (v.duration - 0.05);
-                if (Math.abs(v.currentTime - time) > 0.03) v.currentTime = time;
+            if (video && Number.isFinite(video.duration) && video.duration > 0 && !video.seeking) {
+                const time = current * Math.max(0, video.duration - 0.05);
+                if (Math.abs(video.currentTime - time) > 0.08) video.currentTime = time;
             }
             raf = requestAnimationFrame(tick);
         };
 
         window.addEventListener('pointermove', onPointer, { passive: true });
-        window.addEventListener('pointerdown', onPointer, { passive: true });
+        document.addEventListener('visibilitychange', onVisibility);
         raf = requestAnimationFrame(tick);
 
         return () => {
-            cancelAnimationFrame(raf);
+            if (raf) cancelAnimationFrame(raf);
             window.removeEventListener('pointermove', onPointer);
-            window.removeEventListener('pointerdown', onPointer);
+            document.removeEventListener('visibilitychange', onVisibility);
         };
     }, []);
 
@@ -166,7 +175,7 @@ export default function StudioHero({ locale }: { locale: 'fa' | 'en' }) {
                     src={VIDEO_SRC}
                     muted
                     playsInline
-                    preload="auto"
+                    preload="metadata"
                     aria-hidden
                     className="h-full w-full object-cover [mask-image:linear-gradient(to_bottom,black_72%,transparent)] md:ltr:[mask-image:linear-gradient(to_right,transparent,black_22%,black_100%)] md:rtl:[mask-image:linear-gradient(to_left,transparent,black_22%,black_100%)]"
                 />
