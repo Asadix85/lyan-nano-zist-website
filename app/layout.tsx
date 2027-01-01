@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     metadataBase: new URL('https://lyannanozist.com'),
     applicationName: siteName,
     title: {
-        default: 'لیان نانو زیست | کیت‌های تشخیصی باکتریوفاژ و زیست‌فناوری',
+        default: 'لیان نانو زیست | زندگی عاری از مواد شیمیایی',
         template: '%s | لیان نانو زیست',
     },
     description: siteDescription,
