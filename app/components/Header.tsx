@@ -145,7 +145,7 @@ export default function Header() {
             >
                 <div className="container mx-auto px-5 sm:px-6 flex justify-between items-center gap-3">
                     <Link href="/" className="flex items-center gap-3 group shrink-0">
-                        <LogoMark className="w-11 h-11" />
+                        <LogoMark variant={isDarkHeader ? "light" : "dark"} className="w-11 h-11" />
                         <span className="flex flex-col leading-none">
                             <span className="editorial text-lg sm:text-xl font-black">{t.brand.name}</span>
                             <span
