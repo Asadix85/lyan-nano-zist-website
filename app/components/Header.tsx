@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useI18n } from './I18nProvider';
 import LanguageSwitcher from './LanguageSwitcher';
 import LogoMark from './LogoMark';
@@ -24,6 +24,8 @@ export default function Header() {
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
     const [section, setSection] = useState('studio');
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const menuPanelRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 30);
@@ -54,13 +56,42 @@ export default function Header() {
     }, [pathname]);
 
     useEffect(() => {
-        document.body.style.overflow = open ? 'hidden' : '';
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setOpen(false);
+        const previousOverflow = document.body.style.overflow;
+        if (open) {
+            document.body.style.overflow = 'hidden';
+            const firstItem = menuPanelRef.current?.querySelector<HTMLElement>('a[href]');
+            firstItem?.focus();
+        } else {
+            document.body.style.overflow = previousOverflow;
+        }
+
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape' && open) {
+                setOpen(false);
+                menuButtonRef.current?.focus();
+                return;
+            }
+            if (event.key !== 'Tab' || !open || !menuPanelRef.current) return;
+            const focusable = Array.from(
+                menuPanelRef.current.querySelectorAll<HTMLElement>(
+                    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                )
+            ).filter((element) => !element.hasAttribute('aria-hidden'));
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         };
+
         window.addEventListener('keydown', onKey);
         return () => {
-            document.body.style.overflow = '';
+            document.body.style.overflow = previousOverflow;
             window.removeEventListener('keydown', onKey);
         };
     }, [open]);
@@ -186,7 +217,9 @@ export default function Header() {
                         </Link>
 
                         <button
+                            ref={menuButtonRef}
                             type="button"
+                            aria-controls="mobile-navigation"
                             className={`lg:hidden p-2 rounded-xl transition ${
                                 isDarkHeader ? 'hover:bg-white/10' : 'hover:bg-black/5'
                             }`}
@@ -203,11 +236,17 @@ export default function Header() {
             </header>
 
             <div
+                id="mobile-navigation"
+                ref={menuPanelRef}
+                role="dialog"
+                aria-modal={open ? true : undefined}
+                aria-label={t.nav.menu}
                 className={`lg:hidden fixed inset-0 z-40 flex flex-col justify-center px-8 pt-24 pb-12 transition-all duration-300 ${
                     open ? 'opacity-100 visible' : 'opacity-0 invisible'
                 }`}
                 style={{ background: 'radial-gradient(circle at 80% 15%, rgba(0,153,153,.28), transparent 50%), #012a2a' }}
                 aria-hidden={!open}
+                inert={!open}
             >
                 <nav className="flex flex-col gap-1">
                     {links.map((l, i) => (
