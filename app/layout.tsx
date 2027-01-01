@@ -56,7 +56,7 @@ export const metadata: Metadata = {
         locale: 'fa_IR',
         url: '/',
         siteName,
-        title: 'لیان نانو زیست | کیت‌های تشخیصی باکتریوفاژ و زیست‌فناوری',
+        title: 'لیان نانو زیست | زندگی عاری از مواد شیمیایی',
         description: siteDescription,
         images: [{
             url: '/logo.final-1.png',
