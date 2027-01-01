@@ -5,7 +5,7 @@ import LogoMark from './LogoMark';
 
 export default function Footer() {
     const { t } = useI18n();
-    const currentYear = 2026; // ثابت برای جلوگیری از خطای prerender
+    const currentYear = new Date().getFullYear();
     return (
         <footer className="relative z-10 bg-brand-deep text-brand-cream" style={{ backgroundImage: 'radial-gradient(circle at 85% 10%, rgba(0,153,153,.16), transparent 45%)' }}>
             <div className="container mx-auto px-6 py-14">
